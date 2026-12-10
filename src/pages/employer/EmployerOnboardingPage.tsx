@@ -21,7 +21,7 @@ export const EmployerOnboardingPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#FFFDF8] flex flex-col">
-      <header className="w-full border-b border-[#E7E2F0] bg-white">
+      <header className="w-full border-b border-[#DCECE2] bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Logo size="md" />
           <Button
@@ -38,8 +38,8 @@ export const EmployerOnboardingPage: React.FC = () => {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-5">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="violet">İşveren Kurulumu</Badge>
-            <Badge variant="pink" dot>
+            <Badge variant="pink">İşveren Kurulumu</Badge>
+            <Badge variant="violet" dot>
               Zorunlu Adım
             </Badge>
           </div>
@@ -54,9 +54,9 @@ export const EmployerOnboardingPage: React.FC = () => {
         </div>
 
         {/* Locked panel indicator */}
-        <div className="rounded-xl bg-[#EEE8FA] border border-[#DFD5F5] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-xl bg-[#ECFDF3] border border-[#BBE9CE] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 text-xs text-[#292633]">
-            <ShieldAlert className="w-4 h-4 text-[#6C4AB6] shrink-0" />
+            <ShieldAlert className="w-4 h-4 text-[#15803D] shrink-0" />
             <span>
               <strong>Erişim Kuralı:</strong> Aşağıdaki panel sekmeleri şirket
               bilgileri tamamlandıktan sonra açılacaktır.
@@ -66,7 +66,7 @@ export const EmployerOnboardingPage: React.FC = () => {
             {['İş İlanlarım', 'Eşleşmelerim', 'Adaylarım'].map((tab) => (
               <span
                 key={tab}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#E7E2F0] text-[11px] font-semibold text-[#85818D]"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#DCECE2] text-[11px] font-semibold text-[#85818D]"
               >
                 <Lock className="w-3 h-3" />
                 {tab}

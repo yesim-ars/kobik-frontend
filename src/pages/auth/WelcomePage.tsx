@@ -12,10 +12,10 @@ export const WelcomePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#FFFDF8] flex flex-col">
-      <header className="w-full border-b border-[#E7E2F0] bg-white">
+      <header className="w-full border-b border-[#DCECE2] bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Logo size="md" />
-          <Badge variant="pink" dot>
+          <Badge variant="violet" dot>
             Frontend Prototipi
           </Badge>
         </div>
@@ -25,7 +25,7 @@ export const WelcomePage: React.FC = () => {
         <div className="max-w-2xl w-full space-y-6">
           <Card padding="lg" className="text-center space-y-6">
             <div className="flex justify-center">
-              <Badge variant="violet">
+              <Badge variant="pink">
                 AI Destekli İşe Alım & Kariyer Karar Destek
               </Badge>
             </div>
@@ -64,7 +64,7 @@ export const WelcomePage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Card padding="sm" className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#EEE8FA] text-[#6C4AB6] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#ECFDF3] text-[#15803D] flex items-center justify-center shrink-0">
                 <Users className="w-4 h-4" />
               </div>
               <div>
@@ -78,7 +78,7 @@ export const WelcomePage: React.FC = () => {
             </Card>
 
             <Card padding="sm" className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#EEE8FA] text-[#6C4AB6] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#ECFDF3] text-[#15803D] flex items-center justify-center shrink-0">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
@@ -92,7 +92,7 @@ export const WelcomePage: React.FC = () => {
             </Card>
 
             <Card padding="sm" className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#EEE8FA] text-[#6C4AB6] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#ECFDF3] text-[#15803D] flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div>

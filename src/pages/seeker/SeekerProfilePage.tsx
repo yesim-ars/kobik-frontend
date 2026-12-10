@@ -188,7 +188,7 @@ export const SeekerProfilePage: React.FC = () => {
                 : 'Eksik alanları tamamlayarak eşleşme kalitenizi artırabilirsiniz.'}
             </p>
           </div>
-          <Badge variant={completion.percentage === 100 ? 'success' : 'pink'}>
+          <Badge variant={completion.percentage === 100 ? 'success' : 'violet'}>
             %{completion.percentage} Tamamlandı
           </Badge>
         </div>
@@ -196,7 +196,7 @@ export const SeekerProfilePage: React.FC = () => {
         <ScoreBar
           label="Genel Profil Doluluk Oranı"
           value={completion.percentage}
-          accent={completion.percentage === 100 ? 'success' : 'violet'}
+          accent={completion.percentage === 100 ? 'success' : 'pink'}
         />
 
         {completion.missingFields.length > 0 && (
@@ -210,7 +210,7 @@ export const SeekerProfilePage: React.FC = () => {
                   key={field.key}
                   type="button"
                   onClick={() => scrollToSection(field.sectionId)}
-                  className="px-2.5 py-1 rounded-lg bg-white border border-[#F4A6C1] text-xs font-semibold text-[#9E3D63] hover:bg-[#FDF0F5] transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-white border border-[#B6E5DF] text-xs font-semibold text-[#0F766E] hover:bg-[#EBF9F7] transition-colors cursor-pointer"
                 >
                   + {field.label}
                 </button>
@@ -222,15 +222,15 @@ export const SeekerProfilePage: React.FC = () => {
 
       {/* 1. Personal Info + Photo */}
       <Card id="section-personal" padding="lg" className="space-y-5">
-        <div className="flex items-center gap-2 border-b border-[#E7E2F0] pb-3">
-          <User className="w-5 h-5 text-[#6C4AB6]" />
+        <div className="flex items-center gap-2 border-b border-[#DCECE2] pb-3">
+          <User className="w-5 h-5 text-[#15803D]" />
           <h2 className="text-base font-bold text-[#292633]">
             Kişisel Bilgiler ve Profil Fotoğrafı
           </h2>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]">
-          <div className="w-16 h-16 rounded-2xl bg-[#EEE8FA] border border-[#DFD5F5] flex items-center justify-center overflow-hidden shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]">
+          <div className="w-16 h-16 rounded-2xl bg-[#ECFDF3] border border-[#BBE9CE] flex items-center justify-center overflow-hidden shrink-0">
             {profile.photoDataUrl ? (
               <img
                 src={profile.photoDataUrl}
@@ -238,7 +238,7 @@ export const SeekerProfilePage: React.FC = () => {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <User className="w-7 h-7 text-[#6C4AB6]" />
+              <User className="w-7 h-7 text-[#15803D]" />
             )}
           </div>
           <div className="space-y-1.5">
@@ -246,7 +246,7 @@ export const SeekerProfilePage: React.FC = () => {
               Profil Fotoğrafı
             </p>
             <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EEE8FA] text-[#6C4AB6] hover:bg-[#E2D8F6] text-xs font-semibold cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ECFDF3] text-[#15803D] hover:bg-[#DDF7E8] text-xs font-semibold cursor-pointer">
                 <Camera className="w-3.5 h-3.5" />
                 {profile.photoDataUrl ? 'Fotoğrafı Değiştir' : 'Fotoğraf Yükle'}
                 <input
@@ -331,9 +331,9 @@ export const SeekerProfilePage: React.FC = () => {
 
       {/* 2. CV Upload */}
       <Card id="section-cv" padding="lg" className="space-y-4">
-        <div className="flex items-center justify-between gap-2 border-b border-[#E7E2F0] pb-3">
+        <div className="flex items-center justify-between gap-2 border-b border-[#DCECE2] pb-3">
           <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-[#6C4AB6]" />
+            <FileText className="w-5 h-5 text-[#15803D]" />
             <h2 className="text-base font-bold text-[#292633]">
               CV Yükleme Alanı (PDF / DOCX)
             </h2>
@@ -343,14 +343,14 @@ export const SeekerProfilePage: React.FC = () => {
               CV Yüklü
             </Badge>
           ) : (
-            <Badge variant="pink">Eksik</Badge>
+            <Badge variant="violet">Eksik</Badge>
           )}
         </div>
 
         {profile.cvFile ? (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#EEE8FA] text-[#6C4AB6] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#ECFDF3] text-[#15803D] flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div className="min-w-0">
@@ -372,8 +372,8 @@ export const SeekerProfilePage: React.FC = () => {
               >
                 Önizle
               </Button>
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E2F0] bg-white hover:border-[#6C4AB6] text-xs font-semibold text-[#292633] cursor-pointer">
-                <Upload className="w-3.5 h-3.5 text-[#6C4AB6]" />
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DCECE2] bg-white hover:border-[#15803D] text-xs font-semibold text-[#292633] cursor-pointer">
+                <Upload className="w-3.5 h-3.5 text-[#15803D]" />
                 Değiştir
                 <input
                   type="file"
@@ -393,8 +393,8 @@ export const SeekerProfilePage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <label className="flex flex-col items-center justify-center gap-2 p-7 rounded-2xl border-2 border-dashed border-[#D6CCE9] bg-[#FFFDF8] hover:border-[#6C4AB6] cursor-pointer transition-colors text-center">
-            <div className="w-11 h-11 rounded-2xl bg-[#EEE8FA] text-[#6C4AB6] flex items-center justify-center">
+          <label className="flex flex-col items-center justify-center gap-2 p-7 rounded-2xl border-2 border-dashed border-[#A7DEC0] bg-[#FFFDF8] hover:border-[#15803D] cursor-pointer transition-colors text-center">
+            <div className="w-11 h-11 rounded-2xl bg-[#ECFDF3] text-[#15803D] flex items-center justify-center">
               <Upload className="w-5 h-5" />
             </div>
             <p className="text-sm font-bold text-[#292633]">
@@ -416,7 +416,7 @@ export const SeekerProfilePage: React.FC = () => {
 
       {/* 3. Skills & Competencies */}
       <Card id="section-skills" padding="lg" className="space-y-5">
-        <div className="border-b border-[#E7E2F0] pb-3">
+        <div className="border-b border-[#DCECE2] pb-3">
           <h2 className="text-base font-bold text-[#292633]">
             Teknik Beceriler ve Yetkinlikler
           </h2>
@@ -455,8 +455,8 @@ export const SeekerProfilePage: React.FC = () => {
 
       {/* 4. Education */}
       <Card id="section-education" padding="lg" className="space-y-4">
-        <div className="flex items-center gap-2 border-b border-[#E7E2F0] pb-3">
-          <GraduationCap className="w-5 h-5 text-[#6C4AB6]" />
+        <div className="flex items-center gap-2 border-b border-[#DCECE2] pb-3">
+          <GraduationCap className="w-5 h-5 text-[#15803D]" />
           <h2 className="text-base font-bold text-[#292633]">
             Eğitim Bilgileri
           </h2>
@@ -466,7 +466,7 @@ export const SeekerProfilePage: React.FC = () => {
           {profile.educations.map((edu) => (
             <div
               key={edu.id}
-              className="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]"
+              className="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]"
             >
               <div>
                 <p className="text-sm font-bold text-[#292633]">{edu.school}</p>
@@ -592,8 +592,8 @@ export const SeekerProfilePage: React.FC = () => {
 
       {/* 5. Work Experience */}
       <Card id="section-experience" padding="lg" className="space-y-4">
-        <div className="flex items-center gap-2 border-b border-[#E7E2F0] pb-3">
-          <Briefcase className="w-5 h-5 text-[#6C4AB6]" />
+        <div className="flex items-center gap-2 border-b border-[#DCECE2] pb-3">
+          <Briefcase className="w-5 h-5 text-[#15803D]" />
           <h2 className="text-base font-bold text-[#292633]">İş Deneyimleri</h2>
         </div>
 
@@ -601,7 +601,7 @@ export const SeekerProfilePage: React.FC = () => {
           {profile.experiences.map((exp) => (
             <div
               key={exp.id}
-              className="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]"
+              className="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]"
             >
               <div>
                 <p className="text-sm font-bold text-[#292633]">
@@ -711,15 +711,15 @@ export const SeekerProfilePage: React.FC = () => {
 
       {/* 6. Internships */}
       <Card id="section-internship" padding="lg" className="space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E7E2F0] pb-3">
+        <div className="flex items-center justify-between border-b border-[#DCECE2] pb-3">
           <div className="flex items-center gap-2">
-            <Briefcase className="w-5 h-5 text-[#6C4AB6]" />
+            <Briefcase className="w-5 h-5 text-[#15803D]" />
             <h2 className="text-base font-bold text-[#292633]">
               Staj Deneyimleri
             </h2>
           </div>
           {profile.internships.length === 0 && (
-            <Badge variant="pink">Eksik</Badge>
+            <Badge variant="violet">Eksik</Badge>
           )}
         </div>
 
@@ -728,7 +728,7 @@ export const SeekerProfilePage: React.FC = () => {
             {profile.internships.map((intern) => (
               <div
                 key={intern.id}
-                className="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]"
+                className="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]"
               >
                 <div>
                   <p className="text-sm font-bold text-[#292633]">
@@ -839,8 +839,8 @@ export const SeekerProfilePage: React.FC = () => {
 
       {/* 7. Projects */}
       <Card id="section-projects" padding="lg" className="space-y-4">
-        <div className="flex items-center gap-2 border-b border-[#E7E2F0] pb-3">
-          <FolderGit2 className="w-5 h-5 text-[#6C4AB6]" />
+        <div className="flex items-center gap-2 border-b border-[#DCECE2] pb-3">
+          <FolderGit2 className="w-5 h-5 text-[#15803D]" />
           <h2 className="text-base font-bold text-[#292633]">Projeler</h2>
         </div>
 
@@ -848,7 +848,7 @@ export const SeekerProfilePage: React.FC = () => {
           {profile.projects.map((proj) => (
             <div
               key={proj.id}
-              className="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]"
+              className="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]"
             >
               <div>
                 <p className="text-sm font-bold text-[#292633]">
@@ -861,7 +861,7 @@ export const SeekerProfilePage: React.FC = () => {
                   {proj.description}
                 </p>
                 {proj.technologies && (
-                  <p className="text-[11px] font-semibold text-[#6C4AB6] mt-1">
+                  <p className="text-[11px] font-semibold text-[#15803D] mt-1">
                     Teknolojiler: {proj.technologies}
                   </p>
                 )}
@@ -960,8 +960,8 @@ export const SeekerProfilePage: React.FC = () => {
       {/* 8. Languages & 9. Certificates side by side */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <Card id="section-languages" padding="lg" className="space-y-4">
-          <div className="flex items-center gap-2 border-b border-[#E7E2F0] pb-3">
-            <Globe className="w-5 h-5 text-[#6C4AB6]" />
+          <div className="flex items-center gap-2 border-b border-[#DCECE2] pb-3">
+            <Globe className="w-5 h-5 text-[#15803D]" />
             <h2 className="text-base font-bold text-[#292633]">
               Yabancı Dil Bilgileri
             </h2>
@@ -971,7 +971,7 @@ export const SeekerProfilePage: React.FC = () => {
             {profile.languages.map((lang) => (
               <div
                 key={lang.id}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]"
               >
                 <div className="text-sm">
                   <span className="font-bold text-[#292633]">
@@ -1047,15 +1047,15 @@ export const SeekerProfilePage: React.FC = () => {
         </Card>
 
         <Card id="section-certificates" padding="lg" className="space-y-4">
-          <div className="flex items-center justify-between border-b border-[#E7E2F0] pb-3">
+          <div className="flex items-center justify-between border-b border-[#DCECE2] pb-3">
             <div className="flex items-center gap-2">
-              <Award className="w-5 h-5 text-[#6C4AB6]" />
+              <Award className="w-5 h-5 text-[#15803D]" />
               <h2 className="text-base font-bold text-[#292633]">
                 Sertifikalar
               </h2>
             </div>
             {profile.certificates.length === 0 && (
-              <Badge variant="pink">Eksik</Badge>
+              <Badge variant="violet">Eksik</Badge>
             )}
           </div>
 
@@ -1063,7 +1063,7 @@ export const SeekerProfilePage: React.FC = () => {
             {profile.certificates.map((cert) => (
               <div
                 key={cert.id}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]"
               >
                 <div className="text-xs">
                   <p className="font-bold text-[#292633] text-sm">

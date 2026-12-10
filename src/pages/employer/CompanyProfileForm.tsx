@@ -149,7 +149,7 @@ export const CompanyProfileForm: React.FC<CompanyProfileFormProps> = ({
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
       {showDemoFill && (
-        <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-[#EEE8FA] border border-[#DFD5F5]">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-[#ECFDF3] border border-[#BBE9CE]">
           <p className="text-xs text-[#292633]">
             Hızlı test için örnek bir KOBİ profilini otomatik doldurabilirsiniz.
           </p>
@@ -158,7 +158,7 @@ export const CompanyProfileForm: React.FC<CompanyProfileFormProps> = ({
             variant="outline"
             size="sm"
             onClick={fillDemoCompany}
-            leftIcon={<Sparkles className="w-3.5 h-3.5 text-[#6C4AB6]" />}
+            leftIcon={<Sparkles className="w-3.5 h-3.5 text-[#15803D]" />}
           >
             Örnek Şirket Doldur
           </Button>
@@ -166,8 +166,8 @@ export const CompanyProfileForm: React.FC<CompanyProfileFormProps> = ({
       )}
 
       {/* Logo Upload */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]">
-        <div className="w-16 h-16 rounded-2xl bg-[#EEE8FA] border border-[#DFD5F5] flex items-center justify-center overflow-hidden shrink-0">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]">
+        <div className="w-16 h-16 rounded-2xl bg-[#ECFDF3] border border-[#BBE9CE] flex items-center justify-center overflow-hidden shrink-0">
           {logoDataUrl ? (
             <img
               src={logoDataUrl}
@@ -175,7 +175,7 @@ export const CompanyProfileForm: React.FC<CompanyProfileFormProps> = ({
               className="w-full h-full object-cover"
             />
           ) : (
-            <Building2 className="w-7 h-7 text-[#6C4AB6]" />
+            <Building2 className="w-7 h-7 text-[#15803D]" />
           )}
         </div>
         <div className="flex-1 space-y-1.5">
@@ -189,7 +189,7 @@ export const CompanyProfileForm: React.FC<CompanyProfileFormProps> = ({
             PNG, JPG veya SVG formatında, en fazla 2 MB boyutunda logo yükleyebilirsiniz.
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EEE8FA] text-[#6C4AB6] hover:bg-[#E2D8F6] text-xs font-semibold cursor-pointer transition-colors">
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ECFDF3] text-[#15803D] hover:bg-[#DDF7E8] text-xs font-semibold cursor-pointer transition-colors">
               <ImagePlus className="w-3.5 h-3.5" />
               {logoDataUrl ? 'Logoyu Değiştir' : 'Logo Yükle'}
               <input

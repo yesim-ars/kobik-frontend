@@ -26,6 +26,7 @@ import { SeekerApplicationsPage } from './pages/seeker/SeekerApplicationsPage';
 import { SeekerMatchesPage } from './pages/seeker/SeekerMatchesPage';
 import { SeekerInterviewsPage } from './pages/seeker/SeekerInterviewsPage';
 import { InterviewSimulationPage } from './pages/seeker/InterviewSimulationPage';
+import { VoiceToTranscriptPage } from './pages/seeker/VoiceToTranscriptPage';
 
 export const App: React.FC = () => {
   return (
@@ -81,6 +82,14 @@ export const App: React.FC = () => {
               />
               <Route path="eslesmelerim" element={<SeekerMatchesPage />} />
               <Route path="mulakatlar" element={<SeekerInterviewsPage />} />
+              <Route
+                path="sesten-transkripte"
+                element={<VoiceToTranscriptPage />}
+              />
+              <Route
+                path="mulakat-baslat/:mode"
+                element={<InterviewSimulationPage />}
+              />
               <Route
                 path="mulakat-simulasyonu/:id"
                 element={<InterviewSimulationPage />}

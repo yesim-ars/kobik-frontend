@@ -35,6 +35,18 @@ export type ExperienceLevel =
   | '5-8 Yıl'
   | '8+ Yıl';
 
+export type InterviewModuleType =
+  | 'voice_to_transcript'
+  | 'voice_interview'
+  | 'video_ai_interview'
+  | 'hr_live_interview';
+
+export type InterviewType =
+  | 'Sesten transkripte'
+  | 'Sözlü mülakat'
+  | 'Görüntülü AI mülakatı'
+  | 'İK ile canlı mülakat';
+
 export interface JobPosting {
   id: string;
   companyName: string;
@@ -77,8 +89,6 @@ export type ApplicationStatus =
   | 'Olumlu'
   | 'Olumsuz';
 
-export type InterviewType = 'Canlı konuşma simülasyonu' | 'Süreli yazılı mülakat';
-
 export interface MatchBreakdown {
   overall: number; // 0-100
   education: number; // 0-100
@@ -94,6 +104,41 @@ export interface UploadedFile {
   type: 'pdf' | 'docx';
   uploadedAt: string;
   previewText?: string;
+}
+
+export interface InterviewQuestionAnalysis {
+  questionId: string;
+  question: string;
+  expectedCriteria: string;
+  candidateAnswer: string;
+  score: number; // 0 - 100
+  verdict: 'Güçlü Uyum' | 'Kısmi Uyum' | 'Geliştirilebilir';
+  rationale: string;
+}
+
+export interface InterviewFeedback {
+  rating: number; // 0 if skipped, 1-5 otherwise
+  tags: string[];
+  comment?: string;
+  skipped: boolean;
+  submittedAt: string;
+}
+
+export interface SampleInterviewResult {
+  id?: string;
+  positionTitle: string;
+  companyName?: string;
+  completedAt: string;
+  interviewType: InterviewType;
+  sampleScore: number;
+  overallAssessment: string;
+  strengths: string[];
+  improvementAreas: string[];
+  questionAnalyses: InterviewQuestionAnalysis[];
+  summaryNote: string;
+  photoVerified?: boolean;
+  consentAcceptedAt?: string;
+  feedback?: InterviewFeedback;
 }
 
 export interface CandidateRecord {
@@ -115,6 +160,9 @@ export interface CandidateRecord {
   competencies: string[];
   match: MatchBreakdown;
   cvFile: UploadedFile;
+  interviewResult?: SampleInterviewResult;
+  hrInterviewRequested?: boolean;
+  hrInterviewId?: string;
   notes?: string;
   isDemoData: boolean;
 }
@@ -175,15 +223,6 @@ export interface SeekerProfile {
   cvFile?: UploadedFile;
 }
 
-export interface SampleInterviewResult {
-  completedAt: string;
-  interviewType: InterviewType;
-  sampleScore: number;
-  strengths: string[];
-  improvementAreas: string[];
-  summaryNote: string;
-}
-
 export interface SeekerApplication {
   id: string;
   jobId: string;
@@ -201,16 +240,23 @@ export interface SeekerApplication {
 
 export interface PendingInterview {
   id: string;
-  applicationId: string;
-  jobId: string;
+  applicationId?: string;
+  candidateId?: string;
+  jobId?: string;
   companyName: string;
   jobTitle: string;
+  jobDescription?: string;
+  moduleType: InterviewModuleType;
   interviewType: InterviewType;
+  requestedByEmployer?: boolean;
+  hrRepresentative?: string;
+  scheduledNote?: string;
   deadline: string; // YYYY-MM-DD
   remainingTimeLabel: string;
   durationMinutes: number;
   questions: string[];
   completed: boolean;
+  result?: SampleInterviewResult;
   isDemoData?: boolean;
 }
 

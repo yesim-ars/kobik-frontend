@@ -1,6 +1,8 @@
 import React from 'react';
 
 export type BadgeVariant =
+  | 'primary'
+  | 'accent'
   | 'violet'
   | 'pink'
   | 'neutral'
@@ -16,21 +18,26 @@ interface BadgeProps {
 }
 
 const styles: Record<BadgeVariant, string> = {
-  violet: 'bg-[#EEE8FA] text-[#6C4AB6] border-[#DFD5F5]',
-  pink: 'bg-[#FDF0F5] text-[#9E3D63] border-[#F4A6C1]',
-  neutral: 'bg-[#F5F3F7] text-[#5B5766] border-[#E7E2F0]',
-  success: 'bg-[#EDF7F1] text-[#1F6E43] border-[#CBEAD7]',
-  warning: 'bg-[#FEF6E7] text-[#9A6310] border-[#F7DFB2]',
-  danger: 'bg-[#FDEEEF] text-[#B5384B] border-[#F6CBD1]',
+  primary: 'bg-[#ECFDF3] text-[#14532D] border-[#BBE9CE]',
+  accent: 'bg-[#EBF9F7] text-[#0F766E] border-[#B6E5DF]',
+  // Legacy aliases mapped seamlessly into the green/teal design system
+  pink: 'bg-[#ECFDF3] text-[#14532D] border-[#BBE9CE]',
+  violet: 'bg-[#EBF9F7] text-[#0F766E] border-[#B6E5DF]',
+  neutral: 'bg-[#F4F7F5] text-[#4B5851] border-[#DCECE2]',
+  success: 'bg-[#E7F8EE] text-[#14532D] border-[#A7DFBE]',
+  warning: 'bg-[#FEF6E7] text-[#925808] border-[#F7DFB2]',
+  danger: 'bg-[#FEF2F2] text-[#B42318] border-[#FECDCA]',
 };
 
 const dotColors: Record<BadgeVariant, string> = {
-  violet: 'bg-[#6C4AB6]',
-  pink: 'bg-[#F4A6C1]',
-  neutral: 'bg-[#85818D]',
-  success: 'bg-[#1F6E43]',
+  primary: 'bg-[#15803D]',
+  accent: 'bg-[#0F766E]',
+  pink: 'bg-[#15803D]',
+  violet: 'bg-[#0F766E]',
+  neutral: 'bg-[#5F6D66]',
+  success: 'bg-[#15803D]',
   warning: 'bg-[#C27D14]',
-  danger: 'bg-[#B5384B]',
+  danger: 'bg-[#B42318]',
 };
 
 export const Badge: React.FC<BadgeProps> = ({

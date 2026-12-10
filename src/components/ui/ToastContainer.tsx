@@ -21,24 +21,24 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({
       {toasts.map((toast) => {
         const icon =
           toast.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-[#1F6E43] shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-[#15803D] shrink-0" />
           ) : toast.type === 'error' ? (
-            <AlertCircle className="w-5 h-5 text-[#B5384B] shrink-0" />
+            <AlertCircle className="w-5 h-5 text-[#B42318] shrink-0" />
           ) : (
-            <Info className="w-5 h-5 text-[#6C4AB6] shrink-0" />
+            <Info className="w-5 h-5 text-[#0F766E] shrink-0" />
           );
 
         const borderAccent =
           toast.type === 'success'
-            ? 'border-l-4 border-l-[#1F6E43]'
+            ? 'border-l-4 border-l-[#15803D]'
             : toast.type === 'error'
-            ? 'border-l-4 border-l-[#B5384B]'
-            : 'border-l-4 border-l-[#6C4AB6]';
+            ? 'border-l-4 border-l-[#B42318]'
+            : 'border-l-4 border-l-[#0F766E]';
 
         return (
           <div
             key={toast.id}
-            className={`bg-white border border-[#E7E2F0] ${borderAccent} rounded-xl p-3.5 shadow-lg flex items-start gap-3`}
+            className={`bg-white border border-[#DCECE2] ${borderAccent} rounded-xl p-3.5 shadow-lg flex items-start gap-3`}
           >
             <div className="mt-0.5">{icon}</div>
             <div className="flex-1 min-w-0">

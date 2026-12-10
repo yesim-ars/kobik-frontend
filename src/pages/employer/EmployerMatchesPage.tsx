@@ -97,8 +97,8 @@ export const EmployerMatchesPage: React.FC = () => {
                 onClick={() => setApplicationScope(tab.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   applicationScope === tab.id
-                    ? 'bg-[#6C4AB6] text-white'
-                    : 'bg-[#EEE8FA] text-[#6C4AB6] hover:bg-[#E2D8F6]'
+                    ? 'bg-[#15803D] text-white'
+                    : 'bg-[#ECFDF3] text-[#15803D] hover:bg-[#DDF7E8]'
                 }`}
               >
                 {tab.label}
@@ -123,7 +123,7 @@ export const EmployerMatchesPage: React.FC = () => {
                 {/* Header */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-12 h-12 rounded-2xl bg-[#EEE8FA] text-[#6C4AB6] font-bold text-sm flex items-center justify-center shrink-0 overflow-hidden border border-[#DFD5F5]">
+                    <div className="w-12 h-12 rounded-2xl bg-[#ECFDF3] text-[#15803D] font-bold text-sm flex items-center justify-center shrink-0 overflow-hidden border border-[#BBE9CE]">
                       {cand.avatarUrl ? (
                         <img
                           src={cand.avatarUrl}
@@ -143,11 +143,11 @@ export const EmployerMatchesPage: React.FC = () => {
                       </p>
                       <div className="flex flex-wrap items-center gap-1.5 mt-1">
                         {cand.applied ? (
-                          <Badge variant="violet" dot>
+                          <Badge variant="pink" dot>
                             İlana Başvurdu
                           </Badge>
                         ) : (
-                          <Badge variant="pink" dot>
+                          <Badge variant="violet" dot>
                             Henüz Başvurmadı (Öneri)
                           </Badge>
                         )}
@@ -159,8 +159,8 @@ export const EmployerMatchesPage: React.FC = () => {
                   </div>
 
                   {/* Match Score Badge */}
-                  <div className="px-3 py-2 rounded-xl bg-[#EEE8FA] border border-[#DFD5F5] text-center shrink-0">
-                    <div className="text-lg font-bold text-[#6C4AB6] leading-none tabular-nums">
+                  <div className="px-3 py-2 rounded-xl bg-[#ECFDF3] border border-[#BBE9CE] text-center shrink-0">
+                    <div className="text-lg font-bold text-[#15803D] leading-none tabular-nums">
                       {cand.match.overall}
                       <span className="text-xs font-semibold">/100</span>
                     </div>
@@ -173,17 +173,17 @@ export const EmployerMatchesPage: React.FC = () => {
                 {/* Education & Experience */}
                 <div className="space-y-1.5 text-xs text-[#292633]">
                   <div className="flex items-start gap-2">
-                    <GraduationCap className="w-4 h-4 text-[#6C4AB6] shrink-0 mt-0.5" />
+                    <GraduationCap className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>{cand.educationSummary}</span>
                   </div>
                   <div className="flex items-start gap-2">
-                    <Briefcase className="w-4 h-4 text-[#6C4AB6] shrink-0 mt-0.5" />
+                    <Briefcase className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>{cand.experienceSummary}</span>
                   </div>
                 </div>
 
                 {/* Criteria mini breakdown */}
-                <div className="grid grid-cols-2 gap-x-4 gap-y-2 p-3 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-2 p-3 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]">
                   <ScoreBar label="Eğitim" value={cand.match.education} compact />
                   <ScoreBar label="Deneyim" value={cand.match.experience} compact />
                   <ScoreBar
@@ -204,7 +204,7 @@ export const EmployerMatchesPage: React.FC = () => {
                     {cand.technicalSkills.map((s) => (
                       <span
                         key={s}
-                        className="px-2 py-0.5 rounded-md bg-[#EEE8FA] text-[#6C4AB6] text-[11px] font-semibold"
+                        className="px-2 py-0.5 rounded-md bg-[#ECFDF3] text-[#15803D] text-[11px] font-semibold"
                       >
                         {s}
                       </span>
@@ -214,7 +214,7 @@ export const EmployerMatchesPage: React.FC = () => {
                     {cand.competencies.map((c) => (
                       <span
                         key={c}
-                        className="px-2 py-0.5 rounded-md bg-white border border-[#E7E2F0] text-[#5B5766] text-[11px] font-medium"
+                        className="px-2 py-0.5 rounded-md bg-white border border-[#DCECE2] text-[#5B5766] text-[11px] font-medium"
                       >
                         {c}
                       </span>
@@ -224,7 +224,7 @@ export const EmployerMatchesPage: React.FC = () => {
               </div>
 
               {/* Footer Actions */}
-              <div className="pt-3 border-t border-[#E7E2F0] flex flex-wrap items-center justify-between gap-2">
+              <div className="pt-3 border-t border-[#DCECE2] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Button
                     variant="outline"
@@ -300,16 +300,16 @@ export const EmployerMatchesPage: React.FC = () => {
           <div className="space-y-5">
             <DemoNotice compact />
 
-            <div className="flex items-center justify-between p-4 rounded-xl bg-[#EEE8FA] border border-[#DFD5F5]">
+            <div className="flex items-center justify-between p-4 rounded-xl bg-[#ECFDF3] border border-[#BBE9CE]">
               <div>
-                <p className="text-xs font-semibold text-[#6C4AB6]">
+                <p className="text-xs font-semibold text-[#15803D]">
                   Genel Eşleşme Puanı (Örnek)
                 </p>
                 <p className="text-sm text-[#292633] mt-1">
                   {detailCandidate.match.summary}
                 </p>
               </div>
-              <div className="text-3xl font-bold text-[#6C4AB6] tabular-nums pl-4 shrink-0">
+              <div className="text-3xl font-bold text-[#15803D] tabular-nums pl-4 shrink-0">
                 {detailCandidate.match.overall}
                 <span className="text-sm">/100</span>
               </div>
@@ -338,13 +338,13 @@ export const EmployerMatchesPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]">
+              <div className="p-3.5 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]">
                 <p className="font-bold text-[#292633] mb-1">Eğitim Bilgisi</p>
                 <p className="text-[#5B5766]">
                   {detailCandidate.educationSummary}
                 </p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]">
+              <div className="p-3.5 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]">
                 <p className="font-bold text-[#292633] mb-1">Deneyim Bilgisi</p>
                 <p className="text-[#5B5766]">
                   {detailCandidate.experienceSummary}

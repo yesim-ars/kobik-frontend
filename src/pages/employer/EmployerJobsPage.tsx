@@ -68,7 +68,7 @@ const DEFAULT_FORM: JobFormState = {
   deadline: '',
   salaryRange: '',
   hasInterviewSimulation: true,
-  defaultInterviewType: 'Canlı konuşma simülasyonu',
+  defaultInterviewType: 'Görüntülü AI mülakatı',
 };
 
 export const EmployerJobsPage: React.FC = () => {
@@ -132,7 +132,7 @@ export const EmployerJobsPage: React.FC = () => {
       salaryRange: job.salaryRange || '',
       hasInterviewSimulation: Boolean(job.hasInterviewSimulation),
       defaultInterviewType:
-        job.defaultInterviewType || 'Canlı konuşma simülasyonu',
+        job.defaultInterviewType || 'Görüntülü AI mülakatı',
     });
     setErrors({});
     setIsModalOpen(true);
@@ -229,7 +229,7 @@ export const EmployerJobsPage: React.FC = () => {
         </Card>
         <Card padding="sm">
           <p className="text-xs font-medium text-[#85818D]">Yayındaki İlanlar</p>
-          <p className="text-2xl font-bold text-[#6C4AB6] mt-1">{activeCount}</p>
+          <p className="text-2xl font-bold text-[#15803D] mt-1">{activeCount}</p>
         </Card>
         <Card padding="sm">
           <p className="text-xs font-medium text-[#85818D]">Toplam Başvuru</p>
@@ -260,8 +260,8 @@ export const EmployerJobsPage: React.FC = () => {
                 onClick={() => setStatusFilter(st)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   statusFilter === st
-                    ? 'bg-[#6C4AB6] text-white'
-                    : 'bg-[#EEE8FA] text-[#6C4AB6] hover:bg-[#E2D8F6]'
+                    ? 'bg-[#15803D] text-white'
+                    : 'bg-[#ECFDF3] text-[#15803D] hover:bg-[#DDF7E8]'
                 }`}
               >
                 {st}
@@ -303,7 +303,7 @@ export const EmployerJobsPage: React.FC = () => {
                     >
                       {job.status}
                     </Badge>
-                    <Badge variant="violet">{job.workModel}</Badge>
+                    <Badge variant="pink">{job.workModel}</Badge>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#85818D]">
@@ -311,7 +311,7 @@ export const EmployerJobsPage: React.FC = () => {
                       Departman: {job.department}
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#6C4AB6]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
                       {job.city}
                     </span>
                     <span className="inline-flex items-center gap-1">
@@ -319,10 +319,10 @@ export const EmployerJobsPage: React.FC = () => {
                       Yayın: {job.publishedAt}
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-[#9E3D63]" />
+                      <Calendar className="w-3.5 h-3.5 text-[#0F766E]" />
                       Son Başvuru: {job.deadline}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#6C4AB6]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#15803D]">
                       <Users className="w-3.5 h-3.5" />
                       {job.applicantCount} Başvuru
                     </span>
@@ -332,13 +332,13 @@ export const EmployerJobsPage: React.FC = () => {
                     {job.technicalSkills.slice(0, 5).map((skill) => (
                       <span
                         key={skill}
-                        className="px-2 py-0.5 rounded-md bg-[#FFFDF8] border border-[#E7E2F0] text-[11px] font-medium text-[#5B5766]"
+                        className="px-2 py-0.5 rounded-md bg-[#FFFDF8] border border-[#DCECE2] text-[11px] font-medium text-[#5B5766]"
                       >
                         {skill}
                       </span>
                     ))}
                     {job.salaryRange && (
-                      <span className="px-2 py-0.5 rounded-md bg-[#FDF0F5] border border-[#F4A6C1] text-[11px] font-semibold text-[#9E3D63]">
+                      <span className="px-2 py-0.5 rounded-md bg-[#EBF9F7] border border-[#B6E5DF] text-[11px] font-semibold text-[#0F766E]">
                         {job.salaryRange}
                       </span>
                     )}

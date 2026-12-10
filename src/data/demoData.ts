@@ -112,7 +112,12 @@ export const INITIAL_JOBS: JobPosting[] = [
     educationLevel: 'Lisans',
     experienceLevel: '1-3 Yıl',
     technicalSkills: ['React', 'TypeScript', 'Tailwind CSS', 'Git', 'REST API'],
-    competencies: ['Problem Çözme', 'Ekip İletişimi', 'Sorumluluk Alma', 'Analitik Düşünme'],
+    competencies: [
+      'Problem Çözme',
+      'Ekip İletişimi',
+      'Sorumluluk Alma',
+      'Analitik Düşünme',
+    ],
     workModel: 'Hibrit',
     city: 'İstanbul',
     deadline: '2027-01-20',
@@ -121,7 +126,7 @@ export const INITIAL_JOBS: JobPosting[] = [
     status: 'Yayında',
     applicantCount: 4,
     hasInterviewSimulation: true,
-    defaultInterviewType: 'Canlı konuşma simülasyonu',
+    defaultInterviewType: 'Görüntülü AI mülakatı',
   },
   {
     id: 'job-emp-2',
@@ -146,31 +151,32 @@ export const INITIAL_JOBS: JobPosting[] = [
     status: 'Yayında',
     applicantCount: 3,
     hasInterviewSimulation: true,
-    defaultInterviewType: 'Süreli yazılı mülakat',
+    defaultInterviewType: 'Sözlü mülakat',
   },
   {
     id: 'job-emp-3',
     companyName: 'Şirketiniz',
-    sector: 'Bilişim ve Yazılım',
+    sector: 'Finans ve Danışmanlık',
     isOwnedByCurrentEmployer: true,
-    title: 'İnsan Kaynakları ve Yetenek Uzmanı',
-    department: 'İnsan Kaynakları',
+    title: 'Muhasebe Uzmanı',
+    department: 'Finans ve Muhasebe',
     description:
-      'İşe alım süreçlerinin uçtan uca yürütülmesi, aday deneyiminin iyileştirilmesi ve çalışan gelişim programlarının koordinasyonu.',
+      'Genel muhasebe kayıtları, e-Fatura / e-Defter süreçleri, cari hesap mutabakatları ve aylık dönem sonu mali raporlamalarının düzenli yürütülmesi.',
     qualifications:
-      'İşe alım ve mülakat süreçlerinde en az 2 yıl deneyim, yetkinlik bazlı değerlendirme bilgisi, güçlü yazılı ve sözlü iletişim.',
+      'Genel muhasebe ve vergi mevzuatına hakimiyet, ERP / muhasebe yazılımları ve ileri Excel kullanımı, yüksek dikkat ve raporlama disiplini.',
     educationLevel: 'Lisans',
     experienceLevel: '3-5 Yıl',
-    technicalSkills: ['İşe Alım Yönetimi', 'ATS Sistemleri', 'Bordro Temelleri', 'MS Office'],
-    competencies: ['Empati', 'İletişim', 'Organizasyon', 'Çatışma Yönetimi'],
+    technicalSkills: ['Genel Muhasebe', 'e-Fatura / e-Defter', 'Logo / Mikro', 'Excel'],
+    competencies: ['Detay Odaklılık', 'Sorumluluk Alma', 'Analitik Düşünme'],
     workModel: 'Ofis',
     city: 'İstanbul',
     deadline: '2027-01-15',
-    salaryRange: '',
+    salaryRange: '46.000 TL – 58.000 TL',
     publishedAt: '2026-11-18',
-    status: 'Yayından Kaldırıldı',
+    status: 'Yayında',
     applicantCount: 2,
-    hasInterviewSimulation: false,
+    hasInterviewSimulation: true,
+    defaultInterviewType: 'İK ile canlı mülakat',
   },
   {
     id: 'job-ext-1',
@@ -195,23 +201,23 @@ export const INITIAL_JOBS: JobPosting[] = [
     status: 'Yayında',
     applicantCount: 19,
     hasInterviewSimulation: true,
-    defaultInterviewType: 'Canlı konuşma simülasyonu',
+    defaultInterviewType: 'Görüntülü AI mülakatı',
   },
   {
     id: 'job-ext-2',
     companyName: 'Ege Lojistik Çözümleri',
     sector: 'Lojistik ve Tedarik Zinciri',
     isOwnedByCurrentEmployer: false,
-    title: 'İş Analisti & Süreç Geliştirme Uzmanı',
-    department: 'Operasyonel Mükemmellik',
+    title: 'Muhasebe Uzmanı',
+    department: 'Finans ve Mali İşler',
     description:
-      'Depo ve dağıtım süreçlerinin dijitalleştirilmesi kapsamında gereksinim analizi yapmak, yazılım ekipleriyle operasyon birimleri arasında köprü kurmak.',
+      'Lojistik operasyonlarına ait fatura, cari mutabakat, KDV/muhtasar hazırlık ve aylık nakit akışı raporlama süreçlerinin uçtan uca takibi.',
     qualifications:
-      'Süreç analizi, BPMN veya benzeri modelleme bilgisi, veri odaklı raporlama ve paydaş yönetimi becerisi.',
+      'Tek düzen hesap planı bilgisi, e-Fatura/e-Defter deneyimi, analitik raporlama ve departmanlar arası koordinasyon becerisi.',
     educationLevel: 'Lisans',
     experienceLevel: '1-3 Yıl',
-    technicalSkills: ['İş Analizi', 'SQL', 'Excel', 'Jira', 'Süreç Modelleme'],
-    competencies: ['Analitik Düşünme', 'Paydaş Yönetimi', 'Planlama'],
+    technicalSkills: ['Genel Muhasebe', 'e-Fatura', 'Excel', 'Cari Mutabakat'],
+    competencies: ['Detay Odaklılık', 'Planlama', 'Analitik Düşünme'],
     workModel: 'Ofis',
     city: 'Bursa',
     deadline: '2027-01-18',
@@ -220,7 +226,7 @@ export const INITIAL_JOBS: JobPosting[] = [
     status: 'Yayında',
     applicantCount: 12,
     hasInterviewSimulation: true,
-    defaultInterviewType: 'Süreli yazılı mülakat',
+    defaultInterviewType: 'Sözlü mülakat',
   },
   {
     id: 'job-ext-3',
@@ -235,7 +241,12 @@ export const INITIAL_JOBS: JobPosting[] = [
       'Figma ile bileşen kütüphanesi oluşturma deneyimi, kullanıcı testi süreçleri, erişilebilirlik standartları bilgisi.',
     educationLevel: 'Lisans',
     experienceLevel: '1-3 Yıl',
-    technicalSkills: ['Figma', 'Tasarım Sistemleri', 'Prototipleme', 'Kullanılabilirlik Testi'],
+    technicalSkills: [
+      'Figma',
+      'Tasarım Sistemleri',
+      'Prototipleme',
+      'Kullanılabilirlik Testi',
+    ],
     competencies: ['Kullanıcı Empatisi', 'Görsel Hiyerarşi', 'İş Birliği'],
     workModel: 'Uzaktan',
     city: 'Uzaktan (Türkiye Geneli)',
@@ -245,7 +256,7 @@ export const INITIAL_JOBS: JobPosting[] = [
     status: 'Yayında',
     applicantCount: 24,
     hasInterviewSimulation: true,
-    defaultInterviewType: 'Canlı konuşma simülasyonu',
+    defaultInterviewType: 'Görüntülü AI mülakatı',
   },
   {
     id: 'job-ext-4',
@@ -270,7 +281,7 @@ export const INITIAL_JOBS: JobPosting[] = [
     status: 'Yayında',
     applicantCount: 9,
     hasInterviewSimulation: true,
-    defaultInterviewType: 'Süreli yazılı mülakat',
+    defaultInterviewType: 'Sözlü mülakat',
   },
 ];
 
@@ -306,7 +317,7 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
       type: 'pdf',
       uploadedAt: '2026-12-03',
       previewText:
-        'ZEYNEP KARAHAN — Frontend Geliştirici\nİstanbul | zeynep.karahan@ornek.com\n\nÖZET:\n2.5 yıldır B2B SaaS uygulamaları için React ve TypeScript tabanlı tasarım sistemleri ve kullanıcı panelleri geliştiriyorum.\n\nDENEYİM:\n• BulutKOBİ Yazılım (2024–2026): Sipariş ve stok yönetim panelinin yeniden tasarımı ve performans optimizasyonu.\n• MaviNokta Teknoloji (2023–2024): Jr. Frontend Geliştirici.\n\nEĞİTİM:\n• İTÜ Bilgisayar Mühendisliği (2019–2023)',
+        'ZEYNEP KARAHAN — Frontend Geliştirici\nİstanbul | zeynep.karahan@ornek.com\n\nÖZET:\n2.5 yıldır B2B SaaS uygulamaları için React ve TypeScript tabanlı tasarım sistemleri ve kullanıcı panelleri geliştiriyorum.',
     },
     isDemoData: true,
   },
@@ -341,7 +352,7 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
       type: 'docx',
       uploadedAt: '2026-12-01',
       previewText:
-        'EMRE YILDIRIM — Arayüz Geliştirici\nİstanbul | emre.yildirim@ornek.com\n\nDENEYİM:\n• Kuzey Dijital Ajans (2024–2026): Kurumsal web uygulamaları ve e-ticaret arayüzleri.\n\nBECERİLER:\nReact, JavaScript, Next.js, Tailwind CSS, Git.',
+        'EMRE YILDIRIM — Arayüz Geliştirici\nİstanbul | emre.yildirim@ornek.com\n\nBECERİLER:\nReact, JavaScript, Next.js, Tailwind CSS, Git.',
     },
     isDemoData: true,
   },
@@ -376,7 +387,7 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
       type: 'pdf',
       uploadedAt: '2026-12-02',
       previewText:
-        'SELİN AKSOY — Veri Analisti\nAnkara | selin.aksoy@ornek.com\n\nDENEYİM:\n• Başkent Perakende Grubu (2023–2026): KPI yönetim panoları, SQL sorgu optimizasyonu ve talep tahmini.\n\nEĞİTİM:\n• ODTÜ İstatistik (2018–2023)',
+        'SELİN AKSOY — Veri Analisti\nAnkara | selin.aksoy@ornek.com\n\nDENEYİM:\n• Başkent Perakende Grubu (2023–2026): KPI yönetim panoları, SQL sorgu optimizasyonu ve talep tahmini.',
     },
     isDemoData: true,
   },
@@ -411,7 +422,55 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
       type: 'pdf',
       uploadedAt: '2026-11-30',
       previewText:
-        'BURAK DEMİRTAŞ — Operasyon & Veri Analisti\nAnkara | burak.demirtas@ornek.com\n\nDENEYİM:\n• Anadolu Tedarik A.Ş. (2024–2026): Stok devir hızı ve sevkiyat analitiği raporları.',
+        'BURAK DEMİRTAŞ — Operasyon & Veri Analisti\nAnkara | burak.demirtas@ornek.com',
+    },
+    interviewResult: {
+      id: 'rep-cand-4',
+      positionTitle: 'Veri Analisti',
+      companyName: 'Şirketiniz',
+      completedAt: '2026-12-02',
+      interviewType: 'Sözlü mülakat',
+      sampleScore: 86,
+      overallAssessment:
+        'Veri Analisti pozisyonu kapsamında aday veri temizleme, SQL doğrulama ve yönetim raporlaması konularında düzenli ve uygulamaya dönük yanıtlar vermiştir.',
+      strengths: [
+        'Kaynak veri doğrulama adımlarını net ve sistematik biçimde açıkladı',
+        'Operasyon verilerini karar vericiler için sadeleştirme deneyimi güçlü',
+      ],
+      improvementAreas: [
+        'İstatistiksel hipotez testi örnekleri daha ayrıntılı paylaşılabilir',
+      ],
+      questionAnalyses: [
+        {
+          questionId: 'b-1',
+          question:
+            'Ham ve eksik verilerden güvenilir bir yönetim raporu oluştururken hangi adımları izlersiniz?',
+          expectedCriteria:
+            'Veri kalitesi kontrolü, mükerrer/eksik kayıt temizliği, tutarlı KPI tanımı ve tekrarlanabilir raporlama.',
+          candidateAnswer:
+            'Önce ERP ve satış tablolarındaki eksik ya da tekrar eden kayıtları SQL sorgularıyla ayrıştırıyorum. Ardından finans ve operasyon ekipleriyle KPI tanımını netleştirip Power BI üzerinde haftalık otomatik yenilenen rapor hazırlıyorum.',
+          score: 90,
+          verdict: 'Güçlü Uyum',
+          rationale:
+            'Hem teknik veri temizleme adımlarını hem de paydaşlarla KPI hizalamasını doğrudan örneklendirdi.',
+        },
+        {
+          questionId: 'b-2',
+          question:
+            'Teknik olmayan iş birimlerine karmaşık bir analiz sonucunu nasıl aktarırsınız?',
+          expectedCriteria:
+            'Jargondan uzak anlatım, görsel özet ve doğrudan iş kararına bağlanan somut öneriler.',
+          candidateAnswer:
+            'Sorgu detaylarına girmeden önce ana sorunun maliyet veya teslimat süresine etkisini tek grafikle gösteriyor, ardından iki uygulanabilir aksiyon öneriyorum.',
+          score: 82,
+          verdict: 'Güçlü Uyum',
+          rationale:
+            'İş etkisine odaklanan sade iletişim yaklaşımı pozisyon beklentisiyle uyumlu.',
+        },
+      ],
+      summaryNote:
+        'AI destekli mülakat değerlendirme özetidir. Nihai karar yetkili İK ve birim yöneticisi tarafından verilir.',
+      photoVerified: true,
     },
     isDemoData: true,
   },
@@ -438,7 +497,7 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
       technicalSkills: 90,
       competencies: 90,
       summary:
-        'Tasarım sistemleri ve React geliştirme tecrübesi dengeli; vaka çalışması değerlendirmesi tamamlandı (Örnek değerlendirme).',
+        'Tasarım sistemleri ve React geliştirme tecrübesi dengeli; görüntülü AI mülakatı değerlendirmesi tamamlandı.',
     },
     cvFile: {
       name: 'Merve_Ozturk_CV.pdf',
@@ -446,7 +505,55 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
       type: 'pdf',
       uploadedAt: '2026-11-29',
       previewText:
-        'MERVE ÖZTÜRK — Frontend & UI Geliştirici\nİstanbul | merve.ozturk@ornek.com\n\nDENEYİM:\n• Fintek Çözüm Merkezi (2023–2026): Müşteri portalı arayüz mimarisi ve erişilebilirlik iyileştirmeleri.',
+        'MERVE ÖZTÜRK — Frontend & UI Geliştirici\nİstanbul | merve.ozturk@ornek.com',
+    },
+    interviewResult: {
+      id: 'rep-cand-5',
+      positionTitle: 'Frontend Geliştirici (React & TypeScript)',
+      companyName: 'Şirketiniz',
+      completedAt: '2026-12-01',
+      interviewType: 'Görüntülü AI mülakatı',
+      sampleScore: 90,
+      overallAssessment:
+        'Görüntülü AI mülakatında aday bileşen mimarisi, erişilebilirlik ve ekip içi iletişim başlıklarında yüksek pozisyon uyumu sergilemiştir.',
+      strengths: [
+        'Tasarım sistemi ve form erişilebilirliği konusunda net uygulama deneyimi',
+        'Canlı hata yönetimi ve ekip iletişimi örnekleri somut ve ölçülebilir',
+      ],
+      improvementAreas: [
+        'Büyük veri tablolarında sanallaştırma (virtualization) stratejileri derinleştirilebilir',
+      ],
+      questionAnalyses: [
+        {
+          questionId: 'm-1',
+          question:
+            'Karmaşık bir form veya veri ekranında hem performansı hem de kullanıcı deneyimini nasıl dengelersiniz?',
+          expectedCriteria:
+            'Bileşen ayrımı, gereksiz render azaltma, net form doğrulama ve yükleniyor/hata durumlarının yönetimi.',
+          candidateAnswer:
+            'Form bölümlerini bağımsız bileşenlere ayırıp sadece ilgili alanın güncellenmesini sağlıyorum. Doğrulama mesajlarını alanın hemen altında açık dille gösteriyor, yükleme ve hata durumlarını da tasarım sistemine dahil ediyorum.',
+          score: 92,
+          verdict: 'Güçlü Uyum',
+          rationale:
+            'Performans ve erişilebilir kullanıcı deneyimi dengesini gerçek geliştirme pratikleriyle açıkladı.',
+        },
+        {
+          questionId: 'm-2',
+          question:
+            'Belirsiz bir ürün gereksiniminde geliştirme öncesinde nasıl netlik sağlarsınız?',
+          expectedCriteria:
+            'Uç durumları erken sorgulama, tasarım/ürün ekibiyle hızlı hizalanma ve kapsam bölme.',
+          candidateAnswer:
+            'Ekrandaki boş durum, yetki reddi ve mobil kırılım gibi eksik senaryoları çıkarıp tasarım ve ürün sorumlusuyla 15 dakikalık netleştirme yapıyorum.',
+          score: 88,
+          verdict: 'Güçlü Uyum',
+          rationale:
+            'Uç durumları geliştirme öncesi tespit etme alışkanlığı ekip verimliliği açısından güçlü bir sinyal.',
+        },
+      ],
+      summaryNote:
+        'AI destekli mülakat değerlendirme özetidir. Nihai karar yetkili İK ve birim yöneticisi tarafından verilir.',
+      photoVerified: true,
     },
     isDemoData: true,
   },
@@ -458,14 +565,14 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
     phone: '0530 441 88 21',
     city: 'İstanbul',
     targetJobId: 'job-emp-3',
-    targetJobTitle: 'İnsan Kaynakları ve Yetenek Uzmanı',
+    targetJobTitle: 'Muhasebe Uzmanı',
     applied: true,
     appliedAt: '2026-11-22',
     status: 'Olumlu',
-    educationSummary: 'İstanbul Üniversitesi — Çalışma Ekonomisi ve Endüstri İlişkileri (Lisans)',
-    experienceSummary: '4 Yıl — İşe Alım ve Yetenek Uzmanı',
-    technicalSkills: ['İşe Alım Yönetimi', 'ATS Sistemleri', 'MS Office', 'Raporlama'],
-    competencies: ['Empati', 'İletişim', 'Organizasyon'],
+    educationSummary: 'İstanbul Üniversitesi — Maliye (Lisans)',
+    experienceSummary: '4 Yıl — Genel Muhasebe ve Raporlama Uzmanı',
+    technicalSkills: ['Genel Muhasebe', 'e-Fatura / e-Defter', 'Logo / Mikro', 'Excel'],
+    competencies: ['Detay Odaklılık', 'Sorumluluk Alma', 'Analitik Düşünme'],
     match: {
       overall: 91,
       education: 90,
@@ -473,15 +580,63 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
       technicalSkills: 88,
       competencies: 93,
       summary:
-        'KOBİ ölçeğinde teknik ve idari işe alım süreçlerinde kanıtlanmış başarı (Örnek değerlendirme).',
+        'KOBİ ölçeğinde dönem sonu kapanış, e-Defter ve mutabakat süreçlerinde kanıtlanmış deneyim.',
     },
     cvFile: {
-      name: 'Kaan_Cetin_IK_CV.pdf',
+      name: 'Kaan_Cetin_Muhasebe_CV.pdf',
       sizeLabel: '310 KB',
       type: 'pdf',
       uploadedAt: '2026-11-22',
       previewText:
-        'KAAN ÇETİN — İK ve Yetenek Uzmanı\nİstanbul | kaan.cetin@ornek.com\n\nDENEYİM:\n• MegaMakine Sanayi (2022–2026): Yıllık 60+ pozisyonun uçtan uca işe alım koordinasyonu.',
+        'KAAN ÇETİN — Muhasebe Uzmanı\nİstanbul | kaan.cetin@ornek.com\n\nDENEYİM:\n• MegaMakine Sanayi (2022–2026): Aylık kapanış, e-Defter, cari mutabakat ve bütçe takibi.',
+    },
+    interviewResult: {
+      id: 'rep-cand-6',
+      positionTitle: 'Muhasebe Uzmanı',
+      companyName: 'Şirketiniz',
+      completedAt: '2026-11-26',
+      interviewType: 'İK ile canlı mülakat',
+      sampleScore: 93,
+      overallAssessment:
+        'Muhasebe Uzmanı pozisyonu için gerçekleştirilen canlı İK mülakatında aday mevzuat hakimiyeti, dönem sonu disiplin ve yönetim raporlaması alanlarında üst düzey yeterlilik göstermiştir.',
+      strengths: [
+        'e-Fatura, e-Defter ve beyanname öncesi kontrol süreçleri oldukça sistematik',
+        'Nakit akışı ve yaşlandırma raporlamasında yönetim beklentisini doğru anlıyor',
+      ],
+      improvementAreas: [
+        'Çoklu şube konsolidasyon senaryolarında otomasyon araçları kullanımı geliştirilebilir',
+      ],
+      questionAnalyses: [
+        {
+          questionId: 'k-1',
+          question:
+            'Aylık dönem sonu kapanış ve e-fatura/mutabakat süreçlerini hatasız yürütmek için nasıl bir kontrol düzeni kurarsınız?',
+          expectedCriteria:
+            'Beyanname takvimi disiplini, banka-cari çift kontrolü, e-Fatura/e-Defter uyumu.',
+          candidateAnswer:
+            'Her ayın ilk iş haftasında banka, cari ve stok mutabakatlarını kontrol listesiyle kapatıp e-Fatura kayıtlarıyla çapraz doğrulama yapıyorum. Beyanname öncesi tüm istisna kayıtlarını ikinci kez gözden geçiriyorum.',
+          score: 94,
+          verdict: 'Güçlü Uyum',
+          rationale:
+            'Kapanış takvimi ve çapraz doğrulama adımları doğrudan pozisyonun hata-sıfır beklentisiyle örtüşüyor.',
+        },
+        {
+          questionId: 'k-2',
+          question:
+            'Yönetimin nakit akışı ve maliyet takibi kararlarını desteklemek için hangi temel finansal raporları sunarsınız?',
+          expectedCriteria:
+            'Nakit akışı, alacak-borç yaşlandırma ve bütçe-gerçekleşen fark analizi.',
+          candidateAnswer:
+            'Haftalık tahsilat-ödeme nakit akışı ve 30-60-90 gün alacak yaşlandırma tablosunu yönetime tek sayfada özetleyerek kritik sapmaları önceden işaretliyorum.',
+          score: 92,
+          verdict: 'Güçlü Uyum',
+          rationale:
+            'Karar destek odaklı ve sade finansal raporlama yaklaşımı oldukça güçlü.',
+        },
+      ],
+      summaryNote:
+        'İK canlı görüşmesi sonrası oluşturulan yapılandırılmış AI değerlendirme raporudur.',
+      photoVerified: true,
     },
     isDemoData: true,
   },
@@ -516,11 +671,10 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
       type: 'docx',
       uploadedAt: '2026-11-27',
       previewText:
-        'CANER POLAT — Satış Destek & Raporlama\nİzmir | caner.polat@ornek.com\n\nDENEYİM:\n• Batı Dağıtım Ltd. (2025–2026): Haftalık satış tabloları ve müşteri kayıt takibi.',
+        'CANER POLAT — Satış Destek & Raporlama\nİzmir | caner.polat@ornek.com',
     },
     isDemoData: true,
   },
-  // Henüz başvurmamış ancak ilanlarla yüksek eşleşen önerilen adaylar
   {
     id: 'cand-match-1',
     fullName: 'Deniz Arslan',
@@ -551,7 +705,7 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
       type: 'pdf',
       uploadedAt: '2026-11-25',
       previewText:
-        'DENİZ ARSLAN — Frontend Geliştirici\nİstanbul | deniz.arslan@ornek.com\n\nDENEYİM:\n• Nova Yazılım (2023–2026): Çok kiracılı SaaS web uygulamaları ve bileşen kütüphanesi liderliği.',
+        'DENİZ ARSLAN — Frontend Geliştirici\nİstanbul | deniz.arslan@ornek.com',
     },
     isDemoData: true,
   },
@@ -585,7 +739,7 @@ export const INITIAL_CANDIDATES: CandidateRecord[] = [
       type: 'pdf',
       uploadedAt: '2026-11-20',
       previewText:
-        'ELİF NUR ŞAHİN — İş Zekası ve Veri Analisti\nAnkara | elif.sahin@ornek.com\n\nEĞİTİM:\n• Veri Bilimi Yüksek Lisans (2024–2026)\n• Ankara Üniversitesi Matematik (2019–2023)',
+        'ELİF NUR ŞAHİN — İş Zekası ve Veri Analisti\nAnkara | elif.sahin@ornek.com',
     },
     isDemoData: true,
   },
@@ -658,7 +812,7 @@ export const INITIAL_APPLICATIONS: SeekerApplication[] = [
   {
     id: 'app-2',
     jobId: 'job-ext-2',
-    jobTitle: 'İş Analisti & Süreç Geliştirme Uzmanı',
+    jobTitle: 'Muhasebe Uzmanı',
     companyName: 'Ege Lojistik Çözümleri',
     city: 'Bursa',
     workModel: 'Ofis',
@@ -677,9 +831,14 @@ export const INITIAL_APPLICATIONS: SeekerApplication[] = [
     appliedAt: '2026-11-26',
     status: 'Değerlendirildi',
     interviewResult: {
+      id: 'rep-app-3',
+      positionTitle: 'UI / UX Tasarımcı',
+      companyName: 'Poyraz Medikal Yazılım',
       completedAt: '2026-11-29',
-      interviewType: 'Süreli yazılı mülakat',
+      interviewType: 'Görüntülü AI mülakatı',
       sampleScore: 87,
+      overallAssessment:
+        'UI / UX Tasarımcı pozisyonu için gerçekleştirilen görüntülü AI mülakatında aday tasarım sistemi tutarlılığı, sade kullanıcı akışları ve paydaş iletişimi alanlarında güçlü bir performans göstermiştir.',
       strengths: [
         'Tasarım sistemleri ve bileşen tutarlılığı konusunda yapılandırılmış yaklaşım',
         'KOBİ kullanıcılarının sade arayüz beklentilerini doğru analiz etme',
@@ -689,8 +848,37 @@ export const INITIAL_APPLICATIONS: SeekerApplication[] = [
         'Erişilebilirlik (WCAG) test metriklerine daha somut örnekler eklenebilir',
         'Kullanıcı araştırması sonuçlarını sayısal KPI’larla ilişkilendirme pratiği geliştirilebilir',
       ],
+      questionAnalyses: [
+        {
+          questionId: 'ui-1',
+          question:
+            'Klinik takip arayüzü gibi kritik bir üründe bileşen tutarlılığını ve hızını nasıl korursunuz?',
+          expectedCriteria:
+            'Figma tasarım jetonları (tokens), yeniden kullanılabilir bileşen standartları, hata ve boş durum tasarımlarının belgelenmesi.',
+          candidateAnswer:
+            'Öncelikle renk, tipografi ve boşluk kurallarını ortak bileşen kütüphanesinde sabitliyorum. Her bileşenin normal, yükleniyor ve hata durumlarını tek dokümanda geliştirici ekiple paylaşıyorum.',
+          score: 91,
+          verdict: 'Güçlü Uyum',
+          rationale:
+            'Tasarım sistemini yalnızca görsel değil, durum yönetimi ve geliştirici iş birliğiyle birlikte ele alması pozisyonla yüksek uyum gösteriyor.',
+        },
+        {
+          questionId: 'ui-2',
+          question:
+            'Kullanıcı testi sırasında beklenmedik bir kullanım zorluğu fark ettiğinizde revizyonu nasıl önceliklendirirsiniz?',
+          expectedCriteria:
+            'Sorunun sıklığı ve görev tamamlama etkisine göre önceliklendirme, hızlı prototip ile doğrulama.',
+          candidateAnswer:
+            'Görev tamamlamayı engelleyen sorunları ilk sıraya alıyor, küçük görsel iyileştirmeleri sonraki sprinte bırakıyorum. Düzenleme sonrası tekrar kısa bir kullanıcı kontrolü yapıyorum.',
+          score: 83,
+          verdict: 'Güçlü Uyum',
+          rationale:
+            'Etki temelli önceliklendirme doğru; sayısal başarı ölçütü eklenmesi yanıtı daha da güçlendirebilir.',
+        },
+      ],
       summaryNote:
         'Bu değerlendirme prototip kapsamında oluşturulmuş örnek mülakat çıktısıdır; gerçek AI analizi yapılmamıştır.',
+      photoVerified: true,
     },
     isDemoData: true,
   },
@@ -703,14 +891,17 @@ export const INITIAL_PENDING_INTERVIEWS: PendingInterview[] = [
     jobId: 'job-ext-1',
     companyName: 'Anadolu Akıllı Tarım Teknolojileri',
     jobTitle: 'Jr. Full-Stack Yazılım Uzmanı',
-    interviewType: 'Canlı konuşma simülasyonu',
-    deadline: '2026-12-10',
+    jobDescription:
+      'Tarım sensörlerinden gelen verileri çiftçiler ve işletmeler için anlaşılır ekranlara dönüştüren web platformunda görev alacak yazılım uzmanı.',
+    moduleType: 'video_ai_interview',
+    interviewType: 'Görüntülü AI mülakatı',
+    deadline: '2026-12-20',
     remainingTimeLabel: '4 gün 12 saat kaldı',
     durationMinutes: 15,
     questions: [
-      'Kendinizden ve yakın dönemde geliştirdiğiniz bir web projesindeki sorumluluklarınızdan kısaca bahseder misiniz?',
-      'React ile karmaşık bir form veya veri listesi tasarlarken performans ve kullanıcı deneyimini nasıl dengelersiniz?',
-      'Bir ekipte beklenmedik bir teknik engel çıktığında çözüm ve iletişim sürecinizi nasıl yönetirsiniz?',
+      'Jr. Full-Stack Yazılım Uzmanı olarak karmaşık bir form veya veri ekranında hem performansı hem de kullanıcı deneyimini nasıl dengelersiniz?',
+      'Tasarım veya ürün ekibiyle belirsiz bir gereksinimle karşılaştığınızda geliştirme öncesinde nasıl netlik sağlarsınız?',
+      'Canlı ortamda beklenmedik bir hata çıktığında kök nedeni tespit etme ve tekrarını önleme yaklaşımınız nedir?',
     ],
     completed: false,
     isDemoData: true,
@@ -720,15 +911,21 @@ export const INITIAL_PENDING_INTERVIEWS: PendingInterview[] = [
     applicationId: 'app-2',
     jobId: 'job-ext-2',
     companyName: 'Ege Lojistik Çözümleri',
-    jobTitle: 'İş Analisti & Süreç Geliştirme Uzmanı',
-    interviewType: 'Süreli yazılı mülakat',
-    deadline: '2026-12-08',
+    jobTitle: 'Muhasebe Uzmanı',
+    jobDescription:
+      'Lojistik operasyonlarına ait fatura, cari mutabakat, KDV/muhtasar hazırlık ve aylık nakit akışı raporlama süreçlerinin uçtan uca takibi.',
+    moduleType: 'hr_live_interview',
+    interviewType: 'İK ile canlı mülakat',
+    requestedByEmployer: true,
+    hrRepresentative: 'Selin Demir — İnsan Kaynakları Uzmanı',
+    scheduledNote: 'İşveren modülünden canlı İK mülakatı talep edildi — Pozisyon bilgisi otomatik dolduruldu.',
+    deadline: '2026-12-18',
     remainingTimeLabel: '2 gün 18 saat kaldı',
     durationMinutes: 20,
     questions: [
-      'Bir KOBİ’nin manuel yürüttüğü sipariş onay sürecini dijitalleştirmek için ilk hafta hangi analiz adımlarını atarsınız?',
-      'Operasyon ekibi ile yazılım ekibi arasında öncelik çatışması yaşandığında gereksinimleri nasıl netleştirirsiniz?',
-      'Süreç iyileştirme başarısını ölçmek için hangi temel performans göstergelerini (KPI) takip edersiniz?',
+      'Muhasebe Uzmanı rolünde aylık dönem sonu kapanış ve e-fatura/mutabakat süreçlerini hatasız yürütmek için nasıl bir kontrol düzeni kurarsınız?',
+      'Kayıtlarda tutarsızlık veya eksik belge fark ettiğinizde ilgili departmanlarla çözüm sürecini nasıl yönetirsiniz?',
+      'Yönetimin nakit akışı ve maliyet takibi kararlarını desteklemek için hangi temel finansal raporları nasıl sunarsınız?',
     ],
     completed: false,
     isDemoData: true,

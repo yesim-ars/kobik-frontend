@@ -51,7 +51,7 @@ export const SeekerMatchesPage: React.FC = () => {
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-12 h-12 rounded-2xl bg-[#EEE8FA] border border-[#DFD5F5] text-[#6C4AB6] flex items-center justify-center shrink-0 overflow-hidden">
+                      <div className="w-12 h-12 rounded-2xl bg-[#ECFDF3] border border-[#BBE9CE] text-[#15803D] flex items-center justify-center shrink-0 overflow-hidden">
                         {item.companyLogo ? (
                           <img
                             src={item.companyLogo}
@@ -66,7 +66,7 @@ export const SeekerMatchesPage: React.FC = () => {
                         <h2 className="text-base font-bold text-[#292633] truncate">
                           {item.jobTitle}
                         </h2>
-                        <p className="text-xs font-semibold text-[#6C4AB6] truncate">
+                        <p className="text-xs font-semibold text-[#15803D] truncate">
                           {item.companyName}
                         </p>
                         <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#85818D] mt-1">
@@ -80,8 +80,8 @@ export const SeekerMatchesPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="px-3 py-2 rounded-xl bg-[#EEE8FA] border border-[#DFD5F5] text-center shrink-0">
-                      <div className="text-lg font-bold text-[#6C4AB6] leading-none tabular-nums">
+                    <div className="px-3 py-2 rounded-xl bg-[#ECFDF3] border border-[#BBE9CE] text-center shrink-0">
+                      <div className="text-lg font-bold text-[#15803D] leading-none tabular-nums">
                         {item.match.overall}
                         <span className="text-xs">/100</span>
                       </div>
@@ -92,7 +92,7 @@ export const SeekerMatchesPage: React.FC = () => {
                   </div>
 
                   {/* 4 Criteria Breakdown */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]">
                     <ScoreBar
                       label="Eğitim Uyumu"
                       value={item.match.education}
@@ -116,8 +116,8 @@ export const SeekerMatchesPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#E7E2F0] flex items-center justify-between gap-2">
-                  <Badge variant="pink">Örnek Eşleşme</Badge>
+                <div className="pt-3 border-t border-[#DCECE2] flex items-center justify-between gap-2">
+                  <Badge variant="violet">Örnek Eşleşme</Badge>
                   {isApplied ? (
                     <Badge variant="success" dot>
                       <CheckCircle2 className="w-3.5 h-3.5" />

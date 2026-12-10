@@ -42,7 +42,7 @@ export const SeekerJobsPage: React.FC = () => {
   const [selectedJob, setSelectedJob] = useState<JobPosting | null>(null);
   const [includeSimulation, setIncludeSimulation] = useState(false);
   const [chosenInterviewType, setChosenInterviewType] = useState<InterviewType>(
-    'Canlı konuşma simülasyonu'
+    'Görüntülü AI mülakatı'
   );
 
   const activeJobs = useMemo(
@@ -94,7 +94,7 @@ export const SeekerJobsPage: React.FC = () => {
     setSelectedJob(job);
     setIncludeSimulation(false);
     setChosenInterviewType(
-      job.defaultInterviewType || 'Canlı konuşma simülasyonu'
+      job.defaultInterviewType || 'Görüntülü AI mülakatı'
     );
   };
 
@@ -189,8 +189,8 @@ export const SeekerJobsPage: React.FC = () => {
                 onClick={() => setWorkModelFilter(wm)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   workModelFilter === wm
-                    ? 'bg-[#6C4AB6] text-white'
-                    : 'bg-[#EEE8FA] text-[#6C4AB6] hover:bg-[#E2D8F6]'
+                    ? 'bg-[#15803D] text-white'
+                    : 'bg-[#ECFDF3] text-[#15803D] hover:bg-[#DDF7E8]'
                 }`}
               >
                 {wm || 'Tümü'}
@@ -237,7 +237,7 @@ export const SeekerJobsPage: React.FC = () => {
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 rounded-xl bg-[#EEE8FA] text-[#6C4AB6] flex items-center justify-center shrink-0 overflow-hidden border border-[#DFD5F5]">
+                      <div className="w-11 h-11 rounded-xl bg-[#ECFDF3] text-[#15803D] flex items-center justify-center shrink-0 overflow-hidden border border-[#BBE9CE]">
                         {job.companyLogo ? (
                           <img
                             src={job.companyLogo}
@@ -252,7 +252,7 @@ export const SeekerJobsPage: React.FC = () => {
                         <h2 className="text-base font-bold text-[#292633] truncate">
                           {job.title}
                         </h2>
-                        <p className="text-xs font-semibold text-[#6C4AB6] truncate">
+                        <p className="text-xs font-semibold text-[#15803D] truncate">
                           {job.companyName}
                         </p>
                       </div>
@@ -267,10 +267,10 @@ export const SeekerJobsPage: React.FC = () => {
 
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#85818D]">
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#6C4AB6]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
                       {job.city}
                     </span>
-                    <Badge variant="violet">{job.workModel}</Badge>
+                    <Badge variant="pink">{job.workModel}</Badge>
                     <span>{job.experienceLevel}</span>
                     <span>• {job.sector}</span>
                   </div>
@@ -283,20 +283,20 @@ export const SeekerJobsPage: React.FC = () => {
                     {job.technicalSkills.slice(0, 4).map((s) => (
                       <span
                         key={s}
-                        className="px-2 py-0.5 rounded-md bg-[#FFFDF8] border border-[#E7E2F0] text-[11px] font-medium text-[#5B5766]"
+                        className="px-2 py-0.5 rounded-md bg-[#FFFDF8] border border-[#DCECE2] text-[11px] font-medium text-[#5B5766]"
                       >
                         {s}
                       </span>
                     ))}
                     {job.salaryRange && (
-                      <span className="px-2 py-0.5 rounded-md bg-[#FDF0F5] border border-[#F4A6C1] text-[11px] font-semibold text-[#9E3D63]">
+                      <span className="px-2 py-0.5 rounded-md bg-[#EBF9F7] border border-[#B6E5DF] text-[11px] font-semibold text-[#0F766E]">
                         {job.salaryRange}
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#E7E2F0] flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[#DCECE2] flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 text-[11px] text-[#85818D]">
                     <Calendar className="w-3.5 h-3.5" />
                     Son Başvuru: {job.deadline}
@@ -364,7 +364,7 @@ export const SeekerJobsPage: React.FC = () => {
         {selectedJob && (
           <div className="space-y-5">
             <div className="flex flex-wrap gap-2">
-              <Badge variant="violet">{selectedJob.workModel}</Badge>
+              <Badge variant="pink">{selectedJob.workModel}</Badge>
               <Badge variant="neutral">{selectedJob.city}</Badge>
               <Badge variant="neutral">{selectedJob.sector}</Badge>
               <Badge variant="neutral">
@@ -374,7 +374,7 @@ export const SeekerJobsPage: React.FC = () => {
                 Eğitim: {selectedJob.educationLevel}
               </Badge>
               {selectedJob.salaryRange && (
-                <Badge variant="pink">{selectedJob.salaryRange}</Badge>
+                <Badge variant="violet">{selectedJob.salaryRange}</Badge>
               )}
             </div>
 
@@ -401,7 +401,7 @@ export const SeekerJobsPage: React.FC = () => {
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedJob.technicalSkills.map((s) => (
-                    <Badge key={s} variant="violet">
+                    <Badge key={s} variant="pink">
                       {s}
                     </Badge>
                   ))}
@@ -421,20 +421,20 @@ export const SeekerJobsPage: React.FC = () => {
 
             {/* Optional AI Interview Simulation Selector */}
             {!appliedJobIds.has(selectedJob.id) && (
-              <div className="p-4 rounded-2xl bg-[#EEE8FA] border border-[#DFD5F5] space-y-3.5">
+              <div className="p-4 rounded-2xl bg-[#ECFDF3] border border-[#BBE9CE] space-y-3.5">
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={includeSimulation}
                     onChange={(e) => setIncludeSimulation(e.target.checked)}
-                    className="mt-1 w-4 h-4 accent-[#6C4AB6] cursor-pointer"
+                    className="mt-1 w-4 h-4 accent-[#15803D] cursor-pointer"
                   />
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-bold text-[#292633]">
                         İsteğe Bağlı AI Mülakat Simülasyonuna Katıl
                       </span>
-                      <Badge variant="pink">Prototip Arayüz</Badge>
+                      <Badge variant="violet">Prototip Arayüz</Badge>
                     </div>
                     <p className="text-xs text-[#5B5766] mt-0.5">
                       Başvurunuzla birlikte örnek mülakat simülasyonu oluşturun.
@@ -450,42 +450,42 @@ export const SeekerJobsPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() =>
-                          setChosenInterviewType('Canlı konuşma simülasyonu')
+                          setChosenInterviewType('Görüntülü AI mülakatı')
                         }
                         className={`p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
-                          chosenInterviewType === 'Canlı konuşma simülasyonu'
-                            ? 'bg-white border-[#6C4AB6] ring-2 ring-[#6C4AB6]/20'
-                            : 'bg-white/75 border-[#E7E2F0] hover:border-[#6C4AB6]'
+                          chosenInterviewType === 'Görüntülü AI mülakatı'
+                            ? 'bg-white border-[#15803D] ring-2 ring-[#15803D]/20'
+                            : 'bg-white/75 border-[#DCECE2] hover:border-[#15803D]'
                         }`}
                       >
-                        <div className="flex items-center gap-2 font-bold text-sm text-[#292633]">
-                          <Mic className="w-4 h-4 text-[#6C4AB6]" />
-                          Canlı konuşma simülasyonu
+                        <div className="flex items-center gap-2 font-bold text-sm text-[#1F2924]">
+                          <Mic className="w-4 h-4 text-[#15803D]" />
+                          Görüntülü AI mülakatı
                         </div>
-                        <p className="text-xs text-[#85818D] mt-1">
-                          Soru-cevap akışını sesli konuşma arayüzü önizlemesiyle
-                          deneyimleyin (~15 dk).
+                        <p className="text-xs text-[#5F6D66] mt-1">
+                          Kamera ve mikrofon ile AI mülakatçısına katılıp soru
+                          bazlı analiz raporu alın (~20 dk).
                         </p>
                       </button>
 
                       <button
                         type="button"
                         onClick={() =>
-                          setChosenInterviewType('Süreli yazılı mülakat')
+                          setChosenInterviewType('Sözlü mülakat')
                         }
                         className={`p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
-                          chosenInterviewType === 'Süreli yazılı mülakat'
-                            ? 'bg-white border-[#6C4AB6] ring-2 ring-[#6C4AB6]/20'
-                            : 'bg-white/75 border-[#E7E2F0] hover:border-[#6C4AB6]'
+                          chosenInterviewType === 'Sözlü mülakat'
+                            ? 'bg-white border-[#15803D] ring-2 ring-[#15803D]/20'
+                            : 'bg-white/75 border-[#DCECE2] hover:border-[#15803D]'
                         }`}
                       >
-                        <div className="flex items-center gap-2 font-bold text-sm text-[#292633]">
-                          <FilePenLine className="w-4 h-4 text-[#6C4AB6]" />
-                          Süreli yazılı mülakat
+                        <div className="flex items-center gap-2 font-bold text-sm text-[#1F2924]">
+                          <FilePenLine className="w-4 h-4 text-[#15803D]" />
+                          Sözlü mülakat
                         </div>
-                        <p className="text-xs text-[#85818D] mt-1">
-                          Geri sayım sayacı eşliğinde pozisyon sorularını yazılı
-                          olarak yanıtlayın (~20 dk).
+                        <p className="text-xs text-[#5F6D66] mt-1">
+                          Kamera açmadan yalnızca sesli olarak pozisyon
+                          sorularını yanıtlayın (~15 dk).
                         </p>
                       </button>
                     </div>

@@ -15,15 +15,15 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#6C4AB6] text-white hover:bg-[#593A9E] active:bg-[#4D328A] border border-transparent shadow-xs',
+    'bg-[#15803D] text-white hover:bg-[#116932] active:bg-[#0E582A] border border-transparent shadow-xs',
   secondary:
-    'bg-[#EEE8FA] text-[#6C4AB6] hover:bg-[#E4DAF6] active:bg-[#D9CBF2] border border-transparent',
+    'bg-[#ECFDF3] text-[#14532D] hover:bg-[#DDF7E8] active:bg-[#CBEEDB] border border-[#BBE9CE]',
   outline:
-    'bg-white text-[#292633] hover:bg-[#FFFDF8] hover:border-[#6C4AB6] border border-[#E7E2F0]',
+    'bg-white text-[#1F2924] hover:bg-[#FFFDF8] hover:border-[#15803D] hover:text-[#14532D] border border-[#DCECE2]',
   ghost:
-    'bg-transparent text-[#292633] hover:bg-[#EEE8FA]/70 border border-transparent',
+    'bg-transparent text-[#1F2924] hover:bg-[#ECFDF3] hover:text-[#14532D] border border-transparent',
   danger:
-    'bg-[#FDEEEF] text-[#B5384B] hover:bg-[#FADCE0] border border-[#F5C6CD]',
+    'bg-[#FEF2F2] text-[#B42318] hover:bg-[#FEE4E2] border border-[#FECDCA]',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

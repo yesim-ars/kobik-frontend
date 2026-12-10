@@ -96,14 +96,14 @@ export const AuthPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#FFFDF8] flex flex-col">
-      <header className="w-full border-b border-[#E7E2F0] bg-white">
+      <header className="w-full border-b border-[#DCECE2] bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link to="/" className="inline-flex items-center">
             <Logo size="md" />
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#85818D] hover:text-[#6C4AB6] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#85818D] hover:text-[#15803D] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Karşılama Ekranına Dön
@@ -115,14 +115,14 @@ export const AuthPage: React.FC = () => {
         <div className="w-full max-w-md space-y-4">
           <Card padding="lg" className="space-y-5">
             {/* Segmented switch */}
-            <div className="grid grid-cols-2 p-1 rounded-xl bg-[#EEE8FA]">
+            <div className="grid grid-cols-2 p-1 rounded-xl bg-[#ECFDF3]">
               <button
                 type="button"
                 onClick={() => switchMode('login')}
                 className={`py-2 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
                   mode === 'login'
-                    ? 'bg-[#6C4AB6] text-white'
-                    : 'text-[#6C4AB6] hover:bg-white/60'
+                    ? 'bg-[#15803D] text-white'
+                    : 'text-[#15803D] hover:bg-white/60'
                 }`}
               >
                 Giriş Yap
@@ -132,8 +132,8 @@ export const AuthPage: React.FC = () => {
                 onClick={() => switchMode('register')}
                 className={`py-2 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
                   mode === 'register'
-                    ? 'bg-[#6C4AB6] text-white'
-                    : 'text-[#6C4AB6] hover:bg-white/60'
+                    ? 'bg-[#15803D] text-white'
+                    : 'text-[#15803D] hover:bg-white/60'
                 }`}
               >
                 Hesap Oluştur

@@ -51,23 +51,23 @@ export const Modal: React.FC<ModalProps> = ({
       onClick={onClose}
     >
       <div
-        className={`w-full ${widthMap[maxWidth]} bg-white rounded-2xl border border-[#E7E2F0] shadow-xl flex flex-col max-h-[90vh]`}
+        className={`w-full ${widthMap[maxWidth]} bg-white rounded-2xl border border-[#DCECE2] shadow-xl flex flex-col max-h-[90vh]`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-[#E7E2F0]">
+        <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-[#DCECE2]">
           <div>
-            <h2 id="modal-title" className="text-lg font-bold text-[#292633]">
+            <h2 id="modal-title" className="text-lg font-bold text-[#1F2924]">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs text-[#85818D] mt-0.5">{subtitle}</p>
+              <p className="text-xs text-[#5F6D66] mt-0.5">{subtitle}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="p-1.5 rounded-lg text-[#85818D] hover:text-[#292633] hover:bg-[#EEE8FA] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#5F6D66] hover:text-[#14532D] hover:bg-[#ECFDF3] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -76,7 +76,7 @@ export const Modal: React.FC<ModalProps> = ({
         <div className="px-6 py-5 overflow-y-auto flex-1">{children}</div>
 
         {footer && (
-          <div className="px-6 py-4 border-t border-[#E7E2F0] bg-[#FFFDF8] rounded-b-2xl flex flex-wrap items-center justify-end gap-2.5">
+          <div className="px-6 py-4 border-t border-[#DCECE2] bg-[#FFFDF8] rounded-b-2xl flex flex-wrap items-center justify-end gap-2.5">
             {footer}
           </div>
         )}

@@ -41,7 +41,7 @@ export const SeekerShell: React.FC = () => {
     },
     {
       to: '/is-arayan/mulakatlar',
-      label: 'Bekleyen Mülakatlar',
+      label: 'Mülakatlar',
       icon: <Video className="w-4 h-4" />,
       badgeCount: pendingInterviewsCount,
     },

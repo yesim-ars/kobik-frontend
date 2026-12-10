@@ -16,7 +16,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <Card className="text-center py-12 px-6 flex flex-col items-center justify-center">
-      <div className="w-12 h-12 rounded-2xl bg-[#EEE8FA] text-[#6C4AB6] flex items-center justify-center mb-4">
+      <div className="w-12 h-12 rounded-2xl bg-[#ECFDF3] text-[#15803D] flex items-center justify-center mb-4">
         {icon}
       </div>
       <h3 className="text-base font-bold text-[#292633] mb-1.5">{title}</h3>

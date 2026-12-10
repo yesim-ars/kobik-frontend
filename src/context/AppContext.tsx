@@ -11,9 +11,12 @@ import {
   AuthUser,
   CandidateStatus,
   CompanyProfile,
+  InterviewFeedback,
+  InterviewModuleType,
   InterviewType,
   JobPosting,
   PendingInterview,
+  SampleInterviewResult,
   SeekerApplication,
   SeekerJobMatch,
   SeekerProfile,
@@ -23,7 +26,22 @@ import {
 } from '../types';
 import { STORAGE_KEYS } from '../config/theme';
 import { createInitialAppState } from '../data/demoData';
+import {
+  buildPositionQuestionTemplates,
+  generateAiInterviewReport,
+  labelToModuleType,
+  moduleTypeToLabel,
+} from '../utils/interviewGenerator';
 import { ToastContainer } from '../components/ui/ToastContainer';
+
+interface CompleteInterviewPayload {
+  positionTitle: string;
+  jobDescription?: string;
+  answers: string[];
+  photoVerified: boolean;
+  consentAcceptedAt: string;
+  feedback?: InterviewFeedback;
+}
 
 interface AppContextValue {
   state: AppState;
@@ -59,6 +77,15 @@ interface AppContextValue {
   updateCandidateStatus: (candidateId: string, status: CandidateStatus) => void;
   updateCandidateCv: (candidateId: string, cvFile: UploadedFile) => void;
   inviteMatchedCandidate: (candidateId: string) => void;
+  requestHrLiveInterview: (
+    candidateId: string,
+    options: {
+      hrRepresentative: string;
+      scheduledNote?: string;
+      positionTitle?: string;
+      jobDescription?: string;
+    }
+  ) => string | null;
 
   // Seeker Actions
   updateSeekerProfile: (profile: SeekerProfile) => void;
@@ -69,9 +96,19 @@ interface AppContextValue {
       interviewType?: InterviewType;
     }
   ) => { applicationId: string; interviewId?: string } | null;
+  createStandaloneInterview: (params: {
+    moduleType: InterviewModuleType;
+    positionTitle: string;
+    jobDescription?: string;
+    companyName?: string;
+  }) => PendingInterview;
   completeInterviewSimulation: (
     interviewId: string,
-    answersSummary: string[]
+    payload: CompleteInterviewPayload
+  ) => SampleInterviewResult | null;
+  saveInterviewFeedback: (
+    interviewId: string,
+    feedback: InterviewFeedback
   ) => void;
   seekerMatches: SeekerJobMatch[];
 }
@@ -119,16 +156,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  const addToast = useCallback(
-    (toast: Omit<ToastMessage, 'id'>) => {
-      const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-      setToasts((prev) => [...prev, { ...toast, id }]);
-      window.setTimeout(() => {
-        setToasts((prev) => prev.filter((t) => t.id !== id));
-      }, 4200);
-    },
-    []
-  );
+  const addToast = useCallback((toast: Omit<ToastMessage, 'id'>) => {
+    const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setToasts((prev) => [...prev, { ...toast, id }]);
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 4200);
+  }, []);
 
   const login = useCallback(
     (email: string, fullName?: string) => {
@@ -296,7 +330,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       addToast({
         type: 'success',
         title: 'İş ilanı yayınlandı',
-        description: 'Yeni ilanınız İş İlanlarım listesinde ve aday ekranında yayına alındı.',
+        description:
+          'Yeni ilanınız İş İlanlarım listesinde ve aday ekranında yayına alındı.',
       });
     },
     [addToast]
@@ -419,6 +454,85 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     [addToast]
   );
 
+  const requestHrLiveInterview = useCallback(
+    (
+      candidateId: string,
+      options: {
+        hrRepresentative: string;
+        scheduledNote?: string;
+        positionTitle?: string;
+        jobDescription?: string;
+      }
+    ): string | null => {
+      const candidate = state.candidates.find((c) => c.id === candidateId);
+      if (!candidate) return null;
+
+      const linkedJob = state.jobs.find((j) => j.id === candidate.targetJobId);
+      const positionTitle =
+        options.positionTitle?.trim() || candidate.targetJobTitle;
+      const jobDescription =
+        options.jobDescription?.trim() || linkedJob?.description || '';
+      const companyName =
+        state.companyProfile.name || linkedJob?.companyName || 'Şirketiniz';
+      const interviewId = `int-hr-${Date.now()}`;
+      const deadlineDate = new Date();
+      deadlineDate.setDate(deadlineDate.getDate() + 4);
+      const templates = buildPositionQuestionTemplates(
+        positionTitle,
+        jobDescription
+      );
+
+      const newHrInterview: PendingInterview = {
+        id: interviewId,
+        candidateId: candidate.id,
+        jobId: candidate.targetJobId,
+        companyName,
+        jobTitle: positionTitle,
+        jobDescription,
+        moduleType: 'hr_live_interview',
+        interviewType: 'İK ile canlı mülakat',
+        requestedByEmployer: true,
+        hrRepresentative:
+          options.hrRepresentative.trim() || 'İnsan Kaynakları Temsilcisi',
+        scheduledNote:
+          options.scheduledNote?.trim() ||
+          `${candidate.fullName} için işveren modülünden canlı İK görüşmesi talep edildi.`,
+        deadline: deadlineDate.toISOString().slice(0, 10),
+        remainingTimeLabel: '4 gün kaldı',
+        durationMinutes: 20,
+        questions: templates.map((t) => t.question),
+        completed: false,
+        isDemoData: false,
+      };
+
+      setState((prev) => ({
+        ...prev,
+        candidates: prev.candidates.map((c) =>
+          c.id === candidateId
+            ? {
+                ...c,
+                applied: true,
+                appliedAt: c.appliedAt || new Date().toISOString().slice(0, 10),
+                status: 'Mülakata davet edilenler',
+                hrInterviewRequested: true,
+                hrInterviewId: interviewId,
+              }
+            : c
+        ),
+        pendingInterviews: [newHrInterview, ...prev.pendingInterviews],
+      }));
+
+      addToast({
+        type: 'success',
+        title: 'İK ile canlı mülakat talep edildi',
+        description: `${candidate.fullName} için "${positionTitle}" pozisyonu otomatik doldurularak mülakat modülüne eklendi.`,
+      });
+
+      return interviewId;
+    },
+    [state.candidates, state.jobs, state.companyProfile.name, addToast]
+  );
+
   const updateSeekerProfile = useCallback(
     (profile: SeekerProfile) => {
       setState((prev) => ({
@@ -461,29 +575,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
       const chosenType: InterviewType =
         options?.interviewType ||
         targetJob.defaultInterviewType ||
-        'Canlı konuşma simülasyonu';
+        'Görüntülü AI mülakatı';
+      const moduleType = labelToModuleType(chosenType);
 
       let createdInterview: PendingInterview | undefined;
       if (withInterview) {
         const deadlineDate = new Date();
         deadlineDate.setDate(deadlineDate.getDate() + 5);
+        const templates = buildPositionQuestionTemplates(
+          targetJob.title,
+          targetJob.description
+        );
         createdInterview = {
           id: `int-${Date.now()}`,
           applicationId,
           jobId: targetJob.id,
           companyName: targetJob.companyName,
           jobTitle: targetJob.title,
+          jobDescription: targetJob.description,
+          moduleType,
           interviewType: chosenType,
           deadline: deadlineDate.toISOString().slice(0, 10),
           remainingTimeLabel: '5 gün kaldı',
-          durationMinutes: chosenType === 'Süreli yazılı mülakat' ? 20 : 15,
-          questions: [
-            `${targetJob.title} pozisyonuna başvurmanızdaki temel motivasyonunuz ve güçlü yönleriniz nelerdir?`,
-            `Bu rolde öne çıkan ${
-              targetJob.technicalSkills.slice(0, 2).join(' ve ') || 'temel teknik'
-            } becerilerini gerçek bir projede nasıl uyguladınız?`,
-            `${targetJob.companyName} gibi büyüyen bir ekipte önceliklendirme ve iş birliği yaklaşımınızı bir örnekle anlatır mısınız?`,
-          ],
+          durationMinutes: moduleType === 'voice_interview' ? 15 : 20,
+          questions: templates.map((t) => t.question),
           completed: false,
           isDemoData: false,
         };
@@ -508,7 +623,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
           j.id === jobId ? { ...j, applicantCount: j.applicantCount + 1 } : j
         );
 
-        // If the job belongs to the current employer, also add seeker to Employer's Adaylarım
         let updatedCandidates = prev.candidates;
         if (targetJob.isOwnedByCurrentEmployer) {
           const sp = prev.seekerProfile;
@@ -533,14 +647,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
               applied: true,
               appliedAt: nowStr,
               status: 'Yeni başvuranlar',
-              educationSummary:
-                sp.educations[0]
-                  ? `${sp.educations[0].school} — ${sp.educations[0].department} (${sp.educations[0].degree})`
-                  : 'Eğitim bilgisi girilmedi',
-              experienceSummary:
-                sp.experiences[0]
-                  ? `${sp.experiences[0].role} — ${sp.experiences[0].company}`
-                  : 'Deneyim bilgisi girilmedi',
+              educationSummary: sp.educations[0]
+                ? `${sp.educations[0].school} — ${sp.educations[0].department} (${sp.educations[0].degree})`
+                : 'Eğitim bilgisi girilmedi',
+              experienceSummary: sp.experiences[0]
+                ? `${sp.experiences[0].role} — ${sp.experiences[0].company}`
+                : 'Deneyim bilgisi girilmedi',
               technicalSkills: sp.technicalSkills,
               competencies: sp.competencies,
               match: {
@@ -580,7 +692,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
         type: 'success',
         title: 'Başvurunuz alındı',
         description: withInterview
-          ? `"${targetJob.title}" başvurunuz kaydedildi ve mülakat simülasyonu listenize eklendi.`
+          ? `"${targetJob.title}" başvurunuz kaydedildi ve mülakat oturumu listenize eklendi.`
           : `"${targetJob.title}" pozisyonuna başvurunuz başarıyla iletildi.`,
       });
 
@@ -589,65 +701,141 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     [state.jobs, state.applications, addToast]
   );
 
+  const createStandaloneInterview = useCallback(
+    (params: {
+      moduleType: InterviewModuleType;
+      positionTitle: string;
+      jobDescription?: string;
+      companyName?: string;
+    }): PendingInterview => {
+      const deadlineDate = new Date();
+      deadlineDate.setDate(deadlineDate.getDate() + 3);
+      const templates = buildPositionQuestionTemplates(
+        params.positionTitle,
+        params.jobDescription
+      );
+      const interview: PendingInterview = {
+        id: `int-std-${Date.now()}`,
+        companyName: params.companyName || 'KOBİK Mülakat Merkezi',
+        jobTitle: params.positionTitle.trim(),
+        jobDescription: params.jobDescription?.trim(),
+        moduleType: params.moduleType,
+        interviewType: moduleTypeToLabel(params.moduleType),
+        deadline: deadlineDate.toISOString().slice(0, 10),
+        remainingTimeLabel: 'Aktif oturum',
+        durationMinutes: params.moduleType === 'voice_interview' ? 15 : 20,
+        questions: templates.map((t) => t.question),
+        completed: false,
+        isDemoData: false,
+      };
+
+      setState((prev) => ({
+        ...prev,
+        pendingInterviews: [interview, ...prev.pendingInterviews],
+      }));
+
+      return interview;
+    },
+    []
+  );
+
   const completeInterviewSimulation = useCallback(
-    (interviewId: string, answersSummary: string[]) => {
-      setState((prev) => {
-        const interview = prev.pendingInterviews.find(
-          (i) => i.id === interviewId
-        );
-        if (!interview) return prev;
+    (
+      interviewId: string,
+      payload: CompleteInterviewPayload
+    ): SampleInterviewResult | null => {
+      const target = state.pendingInterviews.find((i) => i.id === interviewId);
+      if (!target) return null;
 
-        const answeredCount = answersSummary.filter(
-          (a) => a.trim().length > 0
-        ).length;
-        const sampleScore = Math.min(94, 78 + answeredCount * 4);
-
-        const sampleResult = {
-          completedAt: new Date().toISOString().slice(0, 10),
-          interviewType: interview.interviewType,
-          sampleScore,
-          strengths: [
-            'Sorulara yapılandırılmış ve pozisyon odağı yüksek yanıtlar verildi',
-            'İletişim dili profesyonel, net ve çözüm odaklıydı',
-            `${interview.interviewType} akışı zamanında tamamlandı`,
-          ],
-          improvementAreas: [
-            'Örnek projelerde ölçülebilir etki ve sayısal sonuçlar daha fazla vurgulanabilir',
-            'Teknik detaylarda alternatif çözüm yaklaşımlarına kısaca değinilebilir',
-          ],
-          summaryNote:
-            'Prototip simülasyon çıktısıdır. Gerçek yapay zeka ses/metin değerlendirmesi yapılmamaktadır.',
-        };
-
-        return {
-          ...prev,
-          pendingInterviews: prev.pendingInterviews.map((item) =>
-            item.id === interviewId ? { ...item, completed: true } : item
-          ),
-          applications: prev.applications.map((app) =>
-            app.id === interview.applicationId ||
-            app.pendingInterviewId === interviewId
-              ? {
-                  ...app,
-                  status: 'Değerlendirildi',
-                  interviewResult: sampleResult,
-                }
-              : app
-          ),
-        };
+      const report = generateAiInterviewReport({
+        positionTitle: payload.positionTitle || target.jobTitle,
+        companyName: target.companyName,
+        jobDescription: payload.jobDescription || target.jobDescription,
+        interviewType: target.interviewType,
+        questions: target.questions,
+        answers: payload.answers,
+        photoVerified: payload.photoVerified,
+        consentAcceptedAt: payload.consentAcceptedAt,
+        feedback: payload.feedback,
       });
+
+      setState((prev) => ({
+        ...prev,
+        pendingInterviews: prev.pendingInterviews.map((item) =>
+          item.id === interviewId
+            ? {
+                ...item,
+                jobTitle: payload.positionTitle || item.jobTitle,
+                jobDescription: payload.jobDescription ?? item.jobDescription,
+                completed: true,
+                result: report,
+              }
+            : item
+        ),
+        applications: prev.applications.map((app) =>
+          app.id === target.applicationId || app.pendingInterviewId === interviewId
+            ? {
+                ...app,
+                status: 'Değerlendirildi',
+                interviewResult: report,
+              }
+            : app
+        ),
+        candidates: prev.candidates.map((cand) =>
+          cand.id === target.candidateId || cand.hrInterviewId === interviewId
+            ? {
+                ...cand,
+                status: 'Değerlendirilenler',
+                interviewResult: report,
+              }
+            : cand
+        ),
+      }));
 
       addToast({
         type: 'success',
-        title: 'Mülakat simülasyonu tamamlandı',
+        title: 'Mülakat tamamlandı ve AI analizi hazır',
         description:
-          'Örnek değerlendirme özetiniz "Başvurularım" ekranına eklendi.',
+          'Soru bazlı karşılaştırmalı değerlendirme raporunuz oluşturuldu.',
       });
+
+      return report;
+    },
+    [state.pendingInterviews, addToast]
+  );
+
+  const saveInterviewFeedback = useCallback(
+    (interviewId: string, feedback: InterviewFeedback) => {
+      setState((prev) => ({
+        ...prev,
+        pendingInterviews: prev.pendingInterviews.map((item) =>
+          item.id === interviewId && item.result
+            ? { ...item, result: { ...item.result, feedback } }
+            : item
+        ),
+        applications: prev.applications.map((app) =>
+          app.pendingInterviewId === interviewId && app.interviewResult
+            ? { ...app, interviewResult: { ...app.interviewResult, feedback } }
+            : app
+        ),
+        candidates: prev.candidates.map((cand) =>
+          cand.hrInterviewId === interviewId && cand.interviewResult
+            ? { ...cand, interviewResult: { ...cand.interviewResult, feedback } }
+            : cand
+        ),
+      }));
+
+      if (!feedback.skipped) {
+        addToast({
+          type: 'success',
+          title: 'Geri bildiriminiz alındı',
+          description: 'Mülakat deneyimini iyileştirmemize katkı sağladığınız için teşekkürler.',
+        });
+      }
     },
     [addToast]
   );
 
-  // Dynamically compute prototype match cards for Job Seeker based on active jobs + seeker skills
   const seekerMatches: SeekerJobMatch[] = useMemo(() => {
     const activeJobs = state.jobs.filter((j) => j.status === 'Yayında');
     const seekerSkillsLower = state.seekerProfile.technicalSkills.map((s) =>
@@ -742,9 +930,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     updateCandidateStatus,
     updateCandidateCv,
     inviteMatchedCandidate,
+    requestHrLiveInterview,
     updateSeekerProfile,
     applyToJob,
+    createStandaloneInterview,
     completeInterviewSimulation,
+    saveInterviewFeedback,
     seekerMatches,
   };
 

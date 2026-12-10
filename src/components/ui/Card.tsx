@@ -1,15 +1,16 @@
 import React from 'react';
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: 'default' | 'lavender' | 'subtle';
+  variant?: 'default' | 'lavender' | 'green' | 'subtle';
   padding?: 'none' | 'sm' | 'md' | 'lg';
   hoverable?: boolean;
 }
 
 const variantMap = {
-  default: 'bg-white border border-[#E7E2F0]',
-  lavender: 'bg-[#EEE8FA] border border-[#DFD5F5]',
-  subtle: 'bg-[#FFFDF8] border border-[#EAE5DC]',
+  default: 'bg-white border border-[#DCECE2]',
+  lavender: 'bg-[#ECFDF3] border border-[#BBE9CE]',
+  green: 'bg-[#ECFDF3] border border-[#BBE9CE]',
+  subtle: 'bg-[#FFFDF8] border border-[#E5EAE6]',
 };
 
 const paddingMap = {
@@ -29,9 +30,9 @@ export const Card: React.FC<CardProps> = ({
 }) => {
   return (
     <div
-      className={`rounded-2xl shadow-[0_2px_10px_rgba(41,38,51,0.04)] ${variantMap[variant]} ${paddingMap[padding]} ${
+      className={`rounded-2xl shadow-[0_2px_10px_rgba(20,48,32,0.04)] ${variantMap[variant]} ${paddingMap[padding]} ${
         hoverable
-          ? 'transition-all duration-150 hover:shadow-[0_6px_20px_rgba(41,38,51,0.07)] hover:border-[#CFC3E8]'
+          ? 'transition-all duration-150 hover:shadow-[0_6px_20px_rgba(20,48,32,0.08)] hover:border-[#86CFA5]'
           : ''
       } ${className}`}
       {...rest}

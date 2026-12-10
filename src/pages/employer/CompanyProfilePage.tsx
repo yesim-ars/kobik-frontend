@@ -22,7 +22,7 @@ export const CompanyProfilePage: React.FC = () => {
       {/* Live Preview Header Card */}
       <Card padding="md" variant="lavender">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl bg-white border border-[#DFD5F5] flex items-center justify-center overflow-hidden shrink-0">
+          <div className="w-16 h-16 rounded-2xl bg-white border border-[#BBE9CE] flex items-center justify-center overflow-hidden shrink-0">
             {companyProfile.logoDataUrl ? (
               <img
                 src={companyProfile.logoDataUrl}
@@ -30,7 +30,7 @@ export const CompanyProfilePage: React.FC = () => {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <Building2 className="w-7 h-7 text-[#6C4AB6]" />
+              <Building2 className="w-7 h-7 text-[#15803D]" />
             )}
           </div>
           <div className="flex-1 min-w-0 space-y-1.5">
@@ -45,16 +45,16 @@ export const CompanyProfilePage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5B5766]">
               <span>{companyProfile.sector}</span>
               <span className="inline-flex items-center gap-1">
-                <Users className="w-3.5 h-3.5 text-[#6C4AB6]" />
+                <Users className="w-3.5 h-3.5 text-[#15803D]" />
                 {companyProfile.size}
               </span>
               <span className="inline-flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#6C4AB6]" />
+                <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
                 {companyProfile.city}
               </span>
               {companyProfile.website && (
                 <span className="inline-flex items-center gap-1">
-                  <Globe className="w-3.5 h-3.5 text-[#6C4AB6]" />
+                  <Globe className="w-3.5 h-3.5 text-[#15803D]" />
                   {companyProfile.website}
                 </span>
               )}
@@ -64,7 +64,7 @@ export const CompanyProfilePage: React.FC = () => {
                 {companyProfile.activityAreas.map((area) => (
                   <span
                     key={area}
-                    className="px-2 py-0.5 rounded-md bg-white text-[#6C4AB6] border border-[#DFD5F5] text-[11px] font-semibold"
+                    className="px-2 py-0.5 rounded-md bg-white text-[#15803D] border border-[#BBE9CE] text-[11px] font-semibold"
                   >
                     {area}
                   </span>

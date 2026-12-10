@@ -38,7 +38,7 @@ export const RoleSelectionPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#FFFDF8] flex flex-col">
-      <header className="w-full border-b border-[#E7E2F0] bg-white">
+      <header className="w-full border-b border-[#DCECE2] bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Logo size="md" />
           <div className="flex items-center gap-3">
@@ -62,13 +62,12 @@ export const RoleSelectionPage: React.FC = () => {
       <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
         <div className="max-w-4xl w-full space-y-6">
           <div className="text-center space-y-2 max-w-xl mx-auto">
-            <Badge variant="violet">Adım 1 / Rol Seçimi</Badge>
+            <Badge variant="pink">Adım 1 / Rol Seçimi</Badge>
             <h1 className="text-2xl sm:text-3xl font-bold text-[#292633]">
               Platformu nasıl kullanmak istersiniz?
             </h1>
             <p className="text-sm text-[#85818D]">
-              Devam etmek için size uygun kullanıcı rolünü seçin. İstediğiniz
-              zaman üst menüden rolünüzü değiştirebilirsiniz.
+              Devam etmek için size uygun kullanıcı rolünü seçin.
             </p>
           </div>
 
@@ -77,11 +76,11 @@ export const RoleSelectionPage: React.FC = () => {
             <Card
               padding="lg"
               hoverable
-              className="flex flex-col justify-between space-y-6 border-2 hover:border-[#6C4AB6]"
+              className="flex flex-col justify-between space-y-6 border-2 hover:border-[#15803D]"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-[#EEE8FA] text-[#6C4AB6] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-[#ECFDF3] text-[#15803D] flex items-center justify-center">
                     <Building2 className="w-6 h-6" />
                   </div>
                   {state.companyProfile.isCompleted ? (
@@ -89,7 +88,7 @@ export const RoleSelectionPage: React.FC = () => {
                       Şirket Profili Hazır
                     </Badge>
                   ) : (
-                    <Badge variant="pink">Önce Şirket Kurulumu</Badge>
+                    <Badge variant="violet">Önce Şirket Kurulumu</Badge>
                   )}
                 </div>
 
@@ -102,15 +101,15 @@ export const RoleSelectionPage: React.FC = () => {
 
                 <ul className="space-y-2.5 text-sm text-[#292633]">
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#6C4AB6] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>Şirketini ve iş ilanlarını yönet.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#6C4AB6] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>Adayları değerlendir.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#6C4AB6] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>Uygun yeteneklerle eşleş.</span>
                   </li>
                 </ul>
@@ -133,14 +132,14 @@ export const RoleSelectionPage: React.FC = () => {
             <Card
               padding="lg"
               hoverable
-              className="flex flex-col justify-between space-y-6 border-2 hover:border-[#6C4AB6]"
+              className="flex flex-col justify-between space-y-6 border-2 hover:border-[#15803D]"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-[#EEE8FA] text-[#6C4AB6] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-2xl bg-[#ECFDF3] text-[#15803D] flex items-center justify-center">
                     <UserRoundSearch className="w-6 h-6" />
                   </div>
-                  <Badge variant="violet">Kariyer Paneli</Badge>
+                  <Badge variant="pink">Kariyer Paneli</Badge>
                 </div>
 
                 <div>
@@ -154,15 +153,15 @@ export const RoleSelectionPage: React.FC = () => {
 
                 <ul className="space-y-2.5 text-sm text-[#292633]">
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#6C4AB6] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>Profilini ve CV’ni oluştur.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#6C4AB6] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>Sana uygun iş ilanlarını keşfet.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#6C4AB6] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>Başvurularını ve mülakatlarını takip et.</span>
                   </li>
                 </ul>

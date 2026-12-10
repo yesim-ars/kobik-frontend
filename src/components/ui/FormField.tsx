@@ -36,7 +36,7 @@ export const FormField: React.FC<FormFieldProps> = ({
 };
 
 export const inputBaseClass =
-  'w-full rounded-xl border border-[#E7E2F0] bg-white px-3.5 py-2.5 text-sm text-[#292633] placeholder:text-[#85818D] transition-colors';
+  'w-full rounded-xl border border-[#DCECE2] bg-white px-3.5 py-2.5 text-sm text-[#1F2924] placeholder:text-[#5F6D66] transition-colors';
 
 export const inputErrorClass =
-  'w-full rounded-xl border border-[#B5384B] bg-white px-3.5 py-2.5 text-sm text-[#292633] placeholder:text-[#85818D] transition-colors';
+  'w-full rounded-xl border border-[#B42318] bg-white px-3.5 py-2.5 text-sm text-[#1F2924] placeholder:text-[#5F6D66] transition-colors';

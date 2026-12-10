@@ -1,14 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  AlertTriangle,
   Calendar,
-  CheckCircle2,
   ClipboardList,
   Eye,
   MapPin,
   Play,
-  ThumbsUp,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { ApplicationStatus, SeekerApplication } from '../../types';
@@ -18,16 +15,16 @@ import { Badge, BadgeVariant } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Modal } from '../../components/ui/Modal';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { DemoNotice } from '../../components/ui/DemoNotice';
+import { InterviewAnalysisReport } from '../../components/interview/InterviewAnalysisReport';
 
 function appStatusVariant(status: ApplicationStatus): BadgeVariant {
   switch (status) {
     case 'Başvuru Alındı':
       return 'neutral';
     case 'İnceleniyor':
-      return 'violet';
-    case 'Mülakat Bekleniyor':
       return 'pink';
+    case 'Mülakat Bekleniyor':
+      return 'violet';
     case 'Değerlendirildi':
       return 'warning';
     case 'Olumlu':
@@ -79,16 +76,16 @@ export const SeekerApplicationsPage: React.FC = () => {
               onClick={() => setSelectedStatus(status)}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer border ${
                 active
-                  ? 'bg-[#6C4AB6] text-white border-[#6C4AB6]'
-                  : 'bg-white text-[#292633] border-[#E7E2F0] hover:border-[#6C4AB6] hover:text-[#6C4AB6]'
+                  ? 'bg-[#15803D] text-white border-[#15803D]'
+                  : 'bg-white text-[#292633] border-[#DCECE2] hover:border-[#15803D] hover:text-[#15803D]'
               }`}
             >
               <span>{status}</span>
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                   active
-                    ? 'bg-white/20 text-white'
-                    : 'bg-[#EEE8FA] text-[#6C4AB6]'
+                    ? 'bg-white text-[#15803D]'
+                    : 'bg-[#ECFDF3] text-[#15803D]'
                 }`}
               >
                 {statusCounts[status] ?? 0}
@@ -134,7 +131,7 @@ export const SeekerApplicationsPage: React.FC = () => {
                         <Badge variant="neutral">Örnek Veri</Badge>
                       )}
                     </div>
-                    <p className="text-xs font-semibold text-[#6C4AB6]">
+                    <p className="text-xs font-semibold text-[#15803D]">
                       {app.companyName}
                     </p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#85818D]">
@@ -192,7 +189,7 @@ export const SeekerApplicationsPage: React.FC = () => {
         onClose={() => setDetailApp(null)}
         title={detailApp?.jobTitle || 'Başvuru Detayı'}
         subtitle={detailApp?.companyName}
-        maxWidth="lg"
+        maxWidth="2xl"
         footer={
           <Button variant="primary" onClick={() => setDetailApp(null)}>
             Kapat
@@ -201,18 +198,18 @@ export const SeekerApplicationsPage: React.FC = () => {
       >
         {detailApp && (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0]">
-              <div className="space-y-1 text-xs text-[#5B5766]">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-[#FFFDF8] border border-[#DCECE2]">
+              <div className="space-y-1 text-xs text-[#4B5851]">
                 <p>
-                  <strong className="text-[#292633]">Şirket:</strong>{' '}
+                  <strong className="text-[#1F2924]">Şirket:</strong>{' '}
                   {detailApp.companyName}
                 </p>
                 <p>
-                  <strong className="text-[#292633]">Konum / Model:</strong>{' '}
+                  <strong className="text-[#1F2924]">Konum / Model:</strong>{' '}
                   {detailApp.city} • {detailApp.workModel}
                 </p>
                 <p>
-                  <strong className="text-[#292633]">Başvuru Tarihi:</strong>{' '}
+                  <strong className="text-[#1F2924]">Başvuru Tarihi:</strong>{' '}
                   {detailApp.appliedAt}
                 </p>
               </div>
@@ -222,70 +219,20 @@ export const SeekerApplicationsPage: React.FC = () => {
             </div>
 
             {detailApp.interviewResult ? (
-              <div className="space-y-4">
-                <DemoNotice
-                  compact
-                  title="Örnek Mülakat Değerlendirmesi"
-                  message={detailApp.interviewResult.summaryNote}
-                />
-
-                <div className="flex items-center justify-between p-4 rounded-xl bg-[#EEE8FA] border border-[#DFD5F5]">
-                  <div>
-                    <p className="text-xs font-semibold text-[#6C4AB6]">
-                      {detailApp.interviewResult.interviewType}
-                    </p>
-                    <p className="text-xs text-[#5B5766] mt-0.5">
-                      Tamamlanma Tarihi: {detailApp.interviewResult.completedAt}
-                    </p>
-                  </div>
-                  <div className="text-2xl font-bold text-[#6C4AB6] tabular-nums">
-                    {detailApp.interviewResult.sampleScore}
-                    <span className="text-xs">/100</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl bg-[#EDF7F1] border border-[#CBEAD7] space-y-2">
-                    <div className="flex items-center gap-1.5 text-sm font-bold text-[#1F6E43]">
-                      <ThumbsUp className="w-4 h-4" />
-                      Güçlü Yönler
-                    </div>
-                    <ul className="space-y-1.5 text-xs text-[#292633]">
-                      {detailApp.interviewResult.strengths.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#1F6E43] shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-[#FEF6E7] border border-[#F7DFB2] space-y-2">
-                    <div className="flex items-center gap-1.5 text-sm font-bold text-[#9A6310]">
-                      <AlertTriangle className="w-4 h-4" />
-                      Gelişime Açık Alanlar
-                    </div>
-                    <ul className="space-y-1.5 text-xs text-[#292633]">
-                      {detailApp.interviewResult.improvementAreas.map(
-                        (item, i) => (
-                          <li key={i} className="flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#9A6310] shrink-0 mt-1.5" />
-                            <span>{item}</span>
-                          </li>
-                        )
-                      )}
-                    </ul>
-                  </div>
-                </div>
-              </div>
+              <InterviewAnalysisReport
+                result={detailApp.interviewResult}
+                viewerRole="seeker"
+                compact
+              />
             ) : (
-              <div className="p-5 rounded-xl bg-[#FFFDF8] border border-[#E7E2F0] text-center space-y-2">
-                <p className="text-sm font-semibold text-[#292633]">
+              <div className="p-5 rounded-xl bg-[#FFFDF8] border border-[#DCECE2] text-center space-y-2">
+                <p className="text-sm font-semibold text-[#1F2924]">
                   Henüz tamamlanmış mülakat değerlendirmesi bulunmuyor.
                 </p>
-                <p className="text-xs text-[#85818D]">
-                  Başvurunuza bağlı bekleyen bir mülakat simülasyonu varsa
-                  Bekleyen Mülakatlar sekmesinden tamamlayabilirsiniz.
+                <p className="text-xs text-[#5F6D66]">
+                  Başvurunuza bağlı bekleyen bir mülakat varsa Mülakatlar
+                  sekmesinden tamamlayarak AI analiz raporunuzu
+                  görüntüleyebilirsiniz.
                 </p>
               </div>
             )}
